@@ -12,10 +12,9 @@
 #include <stdint.h>
 #include <zephyr/posix/time.h>
 #include <zephyr/posix/sys/time.h>
-#include <zephyr/posix/unistd.h>
-#include <nrf_modem_gnss.h>
+#include <zephyr/posix/unistd.h>  
 
-#define NTP_SERVER "pool.ntp.org"
+#define NTP_SERVER "time.aws.com"
 #define NTP_PORT 123
 #define NTP_TIMESTAMP_DELTA 2208988800ull
 
@@ -94,7 +93,7 @@ static void date_time_event_handler(const struct date_time_evt *evt)
 			printk("Date/Time obtained from NTP, ");
 			break;
 		case DATE_TIME_OBTAINED_EXT:
-			printk("Date/Time externally set (manual/GPS), ");
+			printk("Date/Time externally set (manual), ");
 			break;
 		case DATE_TIME_NOT_OBTAINED:
 			printk("Date/Time unable to be obtained, ");
@@ -162,53 +161,6 @@ int get_ntp_time_ms(int64_t *ntp_time_ms)
     return 0;
 }
 
-static struct nrf_modem_gnss_pvt_data_frame pvt_data;
-static bool gps_fix_valid = false;
-
-static void gnss_event_handler(int event)
-{
-    switch (event) {
-        case NRF_MODEM_GNSS_EVT_PVT:
-            if (nrf_modem_gnss_read(&pvt_data, sizeof(pvt_data), NRF_MODEM_GNSS_DATA_PVT) == 0) {
-                if (pvt_data.flags & NRF_MODEM_GNSS_PVT_FLAG_FIX_VALID) {
-                    gps_fix_valid = true;
-                } else {
-                    gps_fix_valid = false;
-                }
-            }
-            break;
-        default:
-            break;
-    }
-}
-
-int get_gps_time_ms(int64_t *gps_time_ms)
-{
-    if (!gps_fix_valid || !(pvt_data.flags & NRF_MODEM_GNSS_PVT_FLAG_FIX_VALID)) {
-        return -1; // No valid GPS fix
-    }
-    
-    // Convert GPS time to Unix timestamp
-    // GPS time starts from January 6, 1980, Unix time starts from January 1, 1970
-    // Difference is 315964800 seconds (10 years + 2 leap days + 5 days)
-    // Note: This is a simplified conversion, doesn't account for leap seconds
-    struct tm gps_tm = {0};
-    gps_tm.tm_year = pvt_data.datetime.year - 1900;
-    gps_tm.tm_mon = pvt_data.datetime.month - 1;
-    gps_tm.tm_mday = pvt_data.datetime.day;
-    gps_tm.tm_hour = pvt_data.datetime.hour;
-    gps_tm.tm_min = pvt_data.datetime.minute;
-    gps_tm.tm_sec = pvt_data.datetime.seconds;
-    
-    time_t gps_time = mktime(&gps_tm);
-    if (gps_time == -1) {
-        return -1;
-    }
-    
-    *gps_time_ms = ((int64_t)gps_time) * 1000 + pvt_data.datetime.ms;
-    return 0;
-}
-
 int main(void)
 {
 	int err;
@@ -231,25 +183,6 @@ int main(void)
 	
 	err = modem_info_init();
 	if (err) printk("MODEM: Failed initializing modem info module, error: %d\n", err);
-
-	// Initialize GPS - TEMPORARILY DISABLED FOR TESTING
-	/*
-	err = nrf_modem_gnss_event_handler_set(gnss_event_handler);
-	if (err) {
-		printk("GPS: Failed to set event handler, error: %d\n", err);
-	} else {
-		printk("GPS: Event handler set successfully\n");
-		
-		// Start GPS
-		err = nrf_modem_gnss_start();
-		if (err) {
-			printk("GPS: Failed to start, error: %d\n", err);
-		} else {
-			printk("GPS: Started successfully\n");
-		}
-	}
-	*/
-	printk("GPS: Temporarily disabled for testing\n");
 
 	print_modem_info(MODEM_INFO_FW_VERSION);
 	print_modem_info(MODEM_INFO_IMEI);
@@ -274,26 +207,13 @@ int main(void)
 	print_modem_info(MODEM_INFO_RSRP);
 
 	// Wait for device to obtain an initial valid date time
+	// How this time is obtained depends on the configuration of the Date-Time library.
+	// It can be from the LTE network (CONFIG_DATE_TIME_MODEM) or from NTP (CONFIG_DATE_TIME_NTP).
+	// If both are enabled, the modem time will be used first, then NTP.
 	while (!date_time_is_valid());
 
-	// The Date-Time library obtains the LTE network time using the AT command +CCLK?
-	// where the response is +CCLK: "yy/MM/dd,hh:mm:ss±zz". However it appears the library
-	// ignores the timezone information (zz). Time zone indicates the difference, expressed 
-	// in quarters of an hour, between the local time and UTC (value range from −48 to +48).
-	//
-	//		rc = nrf_modem_at_scanf("AT+CCLK?",
-	//			"+CCLK: \"%u/%u/%u,%u:%u:%u",
-	//			&date_time.tm_year,
-	//			&date_time.tm_mon,
-	//			&date_time.tm_mday,
-	//			&date_time.tm_hour,
-	//			&date_time.tm_min,
-	//			&date_time.tm_sec
-	//		);
-	//
-	// Ref: https://github.com/nrfconnect/sdk-nrf/blob/main/lib/date_time/date_time_modem.c
-
-	// We can fetch our own copy using:
+	
+	// Query Modem result only used for display purposes
 	err = nrf_modem_at_cmd(buf, 50, "AT+CCLK?");
 	if (err == 0) printf("Response %s\n",buf);
 	int cclk_tz = atoi(&buf[25]);
@@ -308,14 +228,34 @@ int main(void)
 	printf("daylight %d\n",_daylight);
 	printf("tz %s\n",*_tzname);
 	printk("----Setup done -------------\n\n");
+
+
+	// Set system clock from NTP once before main loop
+	// just to be sure we compare against NTP time and not the modem time.
+
+    int64_t ntp_time_ms;
+    printk("Getting initial NTP time to set system clock...\n");
+    if (get_ntp_time_ms(&ntp_time_ms) == 0) {
+        struct timespec ntp_ts;
+        ntp_ts.tv_sec = ntp_time_ms / 1000;
+        ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
+        if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
+            printk("System clock set from NTP time.\n");
+        } else {
+            printk("Failed to set system clock from NTP.\n");
+        }
+    } else {
+        printk("Failed to get NTP time for initial clock set.\n");
+    }
+
 	
+	// now we lookup the NTP time and compare it with the system time which was set at boot and compute the difference.
+	// the clock will be updated automatically by the Date-Time library every 4 hours (default) or based on CONFIG_DATE_TIME_UPDATE_INTERVAL_SECONDS.
+
 	
 	while(1) {
 
 				printk("Getting NTP time...\n");
-
-
-				// now we lookup the NTP time and compare it with the system time which was set by the modem on connect to the network.
 
                 int64_t ntp_time_ms;
                 if (get_ntp_time_ms(&ntp_time_ms) == 0)
@@ -349,48 +289,6 @@ int main(void)
                 {
                         printk("Failed to get NTP time\n");
                 }
-
-                // Get GPS time and compare - TEMPORARILY DISABLED
-                printk("GPS time checking temporarily disabled\n");
-                /*
-                printk("Getting GPS time...\n");
-                int64_t gps_time_ms;
-                if (get_gps_time_ms(&gps_time_ms) == 0)
-                {
-                        // Get current system time for comparison
-                        struct timespec tp;
-                        clock_gettime(CLOCK_REALTIME, &tp);
-                        int64_t sys_time_ms = ((int64_t)tp.tv_sec) * 1000 + tp.tv_nsec / 1000000;
-
-                        // print the GPS time
-                        time_t gps_sec = gps_time_ms / 1000;
-                        int gps_ms = gps_time_ms % 1000;
-                        struct tm gps_tm;
-                        char timebuf[40];
-                        localtime_r(&gps_sec, &gps_tm);
-                        strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &gps_tm);
-                        printk("GPS Time:    %s.%03d\n", timebuf, gps_ms);
-
-                        // print the differences
-                        int64_t diff_sys_gps = sys_time_ms - gps_time_ms;
-                        printk("Diff (Sys-GPS): %lld ms\n", diff_sys_gps);
-                        
-                        // // Compare GPS with NTP if both are available
-                        // int64_t ntp_time_ms;
-                        // if (get_ntp_time_ms(&ntp_time_ms) == 0) {
-                        //     int64_t diff_gps_ntp = gps_time_ms - ntp_time_ms;
-                        //     printk("Diff (GPS-NTP): %lld ms\n", diff_gps_ntp);
-                        // }
-                }
-                else
-                {
-                        if (!gps_fix_valid) {
-                            printk("GPS: No valid fix available\n");
-                        } else {
-                            printk("Failed to get GPS time\n");
-                        }
-                }
-                */
 
                 printf("\n");
                 
@@ -428,10 +326,24 @@ int main(void)
                     continue;
                 }
                 
-                // Reconnect to network
-                err = lte_lc_connect();
+                // Reconnect to network with retry logic
+                int retry_count = 0;
+                while (retry_count < 3) {
+                    err = lte_lc_connect();
+                    if (err) {
+                        printk("Failed to reconnect to LTE network, error: %d (attempt %d/3)\n", err, retry_count + 1);
+                        retry_count++;
+                        if (retry_count < 3) {
+                            printk("Waiting 10 seconds before retry...\n");
+                            k_msleep(10000);
+                        }
+                    } else {
+                        break; // Success
+                    }
+                }
+                
                 if (err) {
-                    printk("Failed to reconnect to LTE network, error: %d\n", err);
+                    printk("Failed to reconnect after 3 attempts, skipping this cycle\n");
                     continue;
                 }
                 
