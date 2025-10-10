@@ -377,61 +377,61 @@ int main(void)
 			printk("Failed to get NTP time\n");
 		}
 
-		// Set the clock time, till the ntp_time_ms is within 10 ms of the system time
-		do
-		{
-			// Before we do the NTP lookup we get the current system time
-			clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
-			sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
-			if (get_ntp_time_ms(&ntp_time_ms) == 0)
-			{
-					// take system time from the clock gained from the modem
-					clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
-					sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
+		// // Set the clock time, till the ntp_time_ms is within 10 ms of the system time
+		// do
+		// {
+		// 	// Before we do the NTP lookup we get the current system time
+		// 	clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
+		// 	sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
+		// 	if (get_ntp_time_ms(&ntp_time_ms) == 0)
+		// 	{
+		// 			// take system time from the clock gained from the modem
+		// 			clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
+		// 			sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
 					
-					// Set the clock time
-					ntp_ts.tv_sec = ntp_time_ms / 1000;
-					ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
-					if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
-						printk("System clock set from NTP time.\n");
-					} else {
-						printk("Failed to set system clock from NTP.\n");
-					}
+		// 			// Set the clock time
+		// 			ntp_ts.tv_sec = ntp_time_ms / 1000;
+		// 			ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
+		// 			if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
+		// 				printk("System clock set from NTP time.\n");
+		// 			} else {
+		// 				printk("Failed to set system clock from NTP.\n");
+		// 			}
 			
-					// print the system time
-					char timebuf[40];
+		// 			// print the system time
+		// 			char timebuf[40];
 
-					localtime_r(&tp_before_ntp.tv_sec, &timeinfo_before_ntp);
-					strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_before_ntp);
-					printk("System Time before: %s.%03ld\n", timebuf, tp_before_ntp.tv_nsec / 1000000);
+		// 			localtime_r(&tp_before_ntp.tv_sec, &timeinfo_before_ntp);
+		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_before_ntp);
+		// 			printk("System Time before: %s.%03ld\n", timebuf, tp_before_ntp.tv_nsec / 1000000);
 
-					localtime_r(&tp_after_ntp.tv_sec, &timeinfo_after_ntp);
-					strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_after_ntp);
-					printk("System Time after:  %s.%03ld\n", timebuf, tp_after_ntp.tv_nsec / 1000000);
-					int64_t sys_time_ms = (sys_time_ms_before_ntp + sys_time_ms_after_ntp) / 2; // use the time after NTP lookup
-					printk("Duration NTP lookup: %lld ms\n", sys_time_ms_after_ntp - sys_time_ms_before_ntp);
-					printk("System Time (avg):  %lld ms since epoch\n", sys_time_ms);
+		// 			localtime_r(&tp_after_ntp.tv_sec, &timeinfo_after_ntp);
+		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_after_ntp);
+		// 			printk("System Time after:  %s.%03ld\n", timebuf, tp_after_ntp.tv_nsec / 1000000);
+		// 			int64_t sys_time_ms = (sys_time_ms_before_ntp + sys_time_ms_after_ntp) / 2; // use the time after NTP lookup
+		// 			printk("Duration NTP lookup: %lld ms\n", sys_time_ms_after_ntp - sys_time_ms_before_ntp);
+		// 			printk("System Time (avg):  %lld ms since epoch\n", sys_time_ms);
 
-					// print the NTP time
-					time_t ntp_sec = ntp_time_ms / 1000;
-					int ntp_ms = ntp_time_ms % 1000;
-					struct tm ntp_tm;
-					localtime_r(&ntp_sec, &ntp_tm);
-					strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &ntp_tm);
-					printk("NTP Time:    %s.%03d\n", timebuf, ntp_ms);
+		// 			// print the NTP time
+		// 			time_t ntp_sec = ntp_time_ms / 1000;
+		// 			int ntp_ms = ntp_time_ms % 1000;
+		// 			struct tm ntp_tm;
+		// 			localtime_r(&ntp_sec, &ntp_tm);
+		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &ntp_tm);
+		// 			printk("NTP Time:    %s.%03d\n", timebuf, ntp_ms);
 
-					// print the difference between system and NTP
-					diff_ms = sys_time_ms_after_ntp - ntp_time_ms;
-					printk("Diff (Sys-NTP): %lld ms\n", diff_ms);
-			}
-			else
-			{
-					printk("Failed to get NTP time\n");
-			}
-			//date_time_update_async(NULL);
+		// 			// print the difference between system and NTP
+		// 			diff_ms = sys_time_ms_after_ntp - ntp_time_ms;
+		// 			printk("Diff (Sys-NTP): %lld ms\n", diff_ms);
+		// 	}
+		// 	else
+		// 	{
+		// 			printk("Failed to get NTP time\n");
+		// 	}
+		// 	//date_time_update_async(NULL);
 
-			k_msleep(10 * 1000);
-		} while (abs(diff_ms) >= 10);
+		// 	k_msleep(10 * 1000);
+		// } while (abs(diff_ms) >= 10);
 
 		printf("\n");
 		
