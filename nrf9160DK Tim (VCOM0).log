@@ -1,0 +1,543 @@
+*** Booting Zephyr OS build v3.3.99-ncs1 ***
+
+nRF9160 Basic Networking Example (nrf9160dk_nrf9160)
+Modem FW Ver: mfw_nrf9160_1.3.5
+IMEI: 350457791743998
+SIM ICCID: 89999252004202004523
+
+Waiting for network... OK
+APNDate/Time obtained from modem, UTC Time: Fri Oct 10 14:28:56 2025
+: data.mono
+IP Addr: 10.64.234.251
+Network Date/Time: 25/10/10,14:28:56+08
+Signal Strength: 35
+Date/Response +CCLK: "25/10/10,14:28:56+08"
+OK
+
+AT+CCLK? Timezone Offset 8
+timezone = 7200
+daylight 0
+tz GMT
+----Setup done -------------
+
+Getting initial NTP time to set system clock...
+Time obtained from modem, UTC Time: Fri Oct 10 14:28:56 2025
+System clock set from NTP time.
+Getting NTP time...
+System time before NTP req:     1760106536297 ms since epoch
+System time after NTP req:      1760106536465 ms since epoch
+Duration NTP lookup:            168 ms
+NTP Time:                       1760106536448 ms since epoch
+RTT:                            166.623 ms
+Offset:                         67.099 ms
+Expected system time:           1760106536515 ms since epoch
+Diff (Sys-NTP):                 17 ms
+Diff (Sys-Expected):            -50 ms
+T4 time:                        1760106536.465 ms
+Time till T4 was set:           0.089 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:29:58
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106601200 ms since epoch
+System time after NTP req:      1760106601540 ms since epoch
+Duration NTP lookup:            340 ms
+NTP Time:                       1760106601522 ms since epoch
+RTT:                            196.377 ms
+Offset:                         80.896 ms
+Expected system time:           1760106601602 ms since epoch
+Diff (Sys-NTP):                 18 ms
+Diff (Sys-Expected):            -62 ms
+T4 time:                        1760106601.540 ms
+Time till T4 was set:           -0.265 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:31:04
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106667206 ms since epoch
+System time after NTP req:      1760106667491 ms since epoch
+Duration NTP lookup:            285 ms
+NTP Time:                       1760106667483 ms since epoch
+RTT:                            131.986 ms
+Offset:                         57.773 ms
+Expected system time:           1760106667540 ms since epoch
+Diff (Sys-NTP):                 8 ms
+Diff (Sys-Expected):            -49 ms
+T4 time:                        1760106667.491 ms
+Time till T4 was set:           0.425 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:32:09
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106731936 ms since epoch
+System time after NTP req:      1760106732784 ms since epoch
+Duration NTP lookup:            848 ms
+NTP Time:                       1760106732774 ms since epoch
+RTT:                            130.063 ms
+Offset:                         55.595 ms
+Expected system time:           1760106732829 ms since epoch
+Diff (Sys-NTP):                 10 ms
+Diff (Sys-Expected):            -45 ms
+T4 time:                        1760106732.784 ms
+Time till T4 was set:           -0.247 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:33:14
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106797523 ms since epoch
+System time after NTP req:      1760106797830 ms since epoch
+Duration NTP lookup:            307 ms
+NTP Time:                       1760106797805 ms since epoch
+RTT:                            189.390 ms
+Offset:                         70.880 ms
+Expected system time:           1760106797875 ms since epoch
+Diff (Sys-NTP):                 25 ms
+Diff (Sys-Expected):            -45 ms
+T4 time:                        1760106797.830 ms
+Time till T4 was set:           -0.318 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:34:19
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106862487 ms since epoch
+System time after NTP req:      1760106862761 ms since epoch
+Duration NTP lookup:            274 ms
+NTP Time:                       1760106862763 ms since epoch
+RTT:                            98.966 ms
+Offset:                         51.774 ms
+Expected system time:           1760106862814 ms since epoch
+Diff (Sys-NTP):                 -2 ms
+Diff (Sys-Expected):            -53 ms
+T4 time:                        1760106862.761 ms
+Time till T4 was set:           0.018 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:35:24
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106927134 ms since epoch
+System time after NTP req:      1760106927443 ms since epoch
+Duration NTP lookup:            309 ms
+NTP Time:                       1760106927405 ms since epoch
+RTT:                            138.669 ms
+Offset:                         31.166 ms
+Expected system time:           1760106927436 ms since epoch
+Diff (Sys-NTP):                 38 ms
+Diff (Sys-Expected):            7 ms
+T4 time:                        1760106927.444 ms
+Time till T4 was set:           0.665 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:36:29
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760106992398 ms since epoch
+System time after NTP req:      1760106992703 ms since epoch
+Duration NTP lookup:            305 ms
+NTP Time:                       1760106992687 ms since epoch
+RTT:                            153.318 ms
+Offset:                         61.038 ms
+Expected system time:           1760106992748 ms since epoch
+Diff (Sys-NTP):                 16 ms
+Diff (Sys-Expected):            -45 ms
+T4 time:                        1760106992.703 ms
+Time till T4 was set:           -0.363 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:37:34
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107057186 ms since epoch
+System time after NTP req:      1760107057599 ms since epoch
+Duration NTP lookup:            413 ms
+NTP Time:                       1760107057570 ms since epoch
+RTT:                            166.409 ms
+Offset:                         54.050 ms
+Expected system time:           1760107057624 ms since epoch
+Diff (Sys-NTP):                 29 ms
+Diff (Sys-Expected):            -25 ms
+T4 time:                        1760107057.599 ms
+Time till T4 was set:           0.274 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:38:39
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107123028 ms since epoch
+System time after NTP req:      1760107123551 ms since epoch
+Duration NTP lookup:            523 ms
+NTP Time:                       1760107123494 ms since epoch
+RTT:                            167.905 ms
+Offset:                         27.594 ms
+Expected system time:           1760107123521 ms since epoch
+Diff (Sys-NTP):                 57 ms
+Diff (Sys-Expected):            30 ms
+T4 time:                        1760107123.551 ms
+Time till T4 was set:           -0.126 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:39:45
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107188510 ms since epoch
+System time after NTP req:      1760107188796 ms since epoch
+Duration NTP lookup:            286 ms
+NTP Time:                       1760107188768 ms since epoch
+RTT:                            141.598 ms
+Offset:                         42.643 ms
+Expected system time:           1760107188810 ms since epoch
+Diff (Sys-NTP):                 28 ms
+Diff (Sys-Expected):            -14 ms
+T4 time:                        1760107188.796 ms
+Time till T4 was set:           0.204 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:40:51
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107254587 ms since epoch
+System time after NTP req:      1760107254880 ms since epoch
+Duration NTP lookup:            293 ms
+NTP Time:                       1760107254846 ms since epoch
+RTT:                            170.864 ms
+Offset:                         52.019 ms
+Expected system time:           1760107254898 ms since epoch
+Diff (Sys-NTP):                 34 ms
+Diff (Sys-Expected):            -18 ms
+T4 time:                        1760107254.880 ms
+Time till T4 was set:           -0.025 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:41:56
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107319867 ms since epoch
+System time after NTP req:      1760107320168 ms since epoch
+Duration NTP lookup:            301 ms
+NTP Time:                       1760107320137 ms since epoch
+RTT:                            169.979 ms
+Offset:                         53.701 ms
+Expected system time:           1760107320190 ms since epoch
+Diff (Sys-NTP):                 31 ms
+Diff (Sys-Expected):            -22 ms
+T4 time:                        1760107320.169 ms
+Time till T4 was set:           0.610 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:43:01
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107384941 ms since epoch
+System time after NTP req:      1760107385181 ms since epoch
+Duration NTP lookup:            240 ms
+NTP Time:                       1760107385171 ms since epoch
+RTT:                            129.056 ms
+Offset:                         54.451 ms
+Expected system time:           1760107385225 ms since epoch
+Diff (Sys-NTP):                 10 ms
+Diff (Sys-Expected):            -44 ms
+T4 time:                        1760107385.181 ms
+Time till T4 was set:           0.245 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:44:06
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107449718 ms since epoch
+System time after NTP req:      1760107449916 ms since epoch
+Duration NTP lookup:            198 ms
+NTP Time:                       1760107449897 ms since epoch
+RTT:                            105.070 ms
+Offset:                         34.230 ms
+Expected system time:           1760107449931 ms since epoch
+Diff (Sys-NTP):                 19 ms
+Diff (Sys-Expected):            -15 ms
+T4 time:                        1760107449.916 ms
+Time till T4 was set:           -0.106 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:45:11
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107515319 ms since epoch
+System time after NTP req:      1760107515609 ms since epoch
+Duration NTP lookup:            290 ms
+NTP Time:                       1760107515573 ms since epoch
+RTT:                            157.071 ms
+Offset:                         42.541 ms
+Expected system time:           1760107515615 ms since epoch
+Diff (Sys-NTP):                 36 ms
+Diff (Sys-Expected):            -6 ms
+T4 time:                        1760107515.610 ms
+Time till T4 was set:           0.650 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:46:17
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107580128 ms since epoch
+System time after NTP req:      1760107580397 ms since epoch
+Duration NTP lookup:            269 ms
+NTP Time:                       1760107580373 ms since epoch
+RTT:                            152.280 ms
+Offset:                         52.572 ms
+Expected system time:           1760107580425 ms since epoch
+Diff (Sys-NTP):                 24 ms
+Diff (Sys-Expected):            -28 ms
+T4 time:                        1760107580.397 ms
+Time till T4 was set:           0.462 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:47:21
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107644909 ms since epoch
+System time after NTP req:      1760107645200 ms since epoch
+Duration NTP lookup:            291 ms
+NTP Time:                       1760107645166 ms since epoch
+RTT:                            148.679 ms
+Offset:                         40.630 ms
+Expected system time:           1760107645206 ms since epoch
+Diff (Sys-NTP):                 34 ms
+Diff (Sys-Expected):            -6 ms
+T4 time:                        1760107645.200 ms
+Time till T4 was set:           -0.170 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:48:26
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107709979 ms since epoch
+System time after NTP req:      1760107710273 ms since epoch
+Duration NTP lookup:            294 ms
+NTP Time:                       1760107710227 ms since epoch
+RTT:                            195.279 ms
+Offset:                         51.950 ms
+Expected system time:           1760107710278 ms since epoch
+Diff (Sys-NTP):                 46 ms
+Diff (Sys-Expected):            -5 ms
+T4 time:                        1760107710.273 ms
+Time till T4 was set:           -0.233 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:49:32
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107775089 ms since epoch
+System time after NTP req:      1760107775364 ms since epoch
+Duration NTP lookup:            275 ms
+NTP Time:                       1760107775329 ms since epoch
+RTT:                            148.984 ms
+Offset:                         39.904 ms
+Expected system time:           1760107775368 ms since epoch
+Diff (Sys-NTP):                 35 ms
+Diff (Sys-Expected):            -4 ms
+T4 time:                        1760107775.364 ms
+Time till T4 was set:           0.442 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:50:38
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107841694 ms since epoch
+System time after NTP req:      1760107842005 ms since epoch
+Duration NTP lookup:            311 ms
+NTP Time:                       1760107841971 ms since epoch
+RTT:                            126.005 ms
+Offset:                         29.717 ms
+Expected system time:           1760107842000 ms since epoch
+Diff (Sys-NTP):                 34 ms
+Diff (Sys-Expected):            5 ms
+T4 time:                        1760107842.005 ms
+Time till T4 was set:           -0.147 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:51:43
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+Failed to get NTP time
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:52:53
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760107976365 ms since epoch
+System time after NTP req:      1760107976649 ms since epoch
+Duration NTP lookup:            284 ms
+NTP Time:                       1760107976604 ms since epoch
+RTT:                            162.076 ms
+Offset:                         35.899 ms
+Expected system time:           1760107976639 ms since epoch
+Diff (Sys-NTP):                 45 ms
+Diff (Sys-Expected):            10 ms
+T4 time:                        1760107976.649 ms
+Time till T4 was set:           0.232 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:53:58
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108041273 ms since epoch
+System time after NTP req:      1760108041574 ms since epoch
+Duration NTP lookup:            301 ms
+NTP Time:                       1760108041494 ms since epoch
+RTT:                            186.094 ms
+Offset:                         13.704 ms
+Expected system time:           1760108041507 ms since epoch
+Diff (Sys-NTP):                 80 ms
+Diff (Sys-Expected):            67 ms
+T4 time:                        1760108041.574 ms
+Time till T4 was set:           0.036 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:55:03
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108106628 ms since epoch
+System time after NTP req:      1760108106913 ms since epoch
+Duration NTP lookup:            285 ms
+NTP Time:                       1760108106874 ms since epoch
+RTT:                            144.010 ms
+Offset:                         32.768 ms
+Expected system time:           1760108106906 ms since epoch
+Diff (Sys-NTP):                 39 ms
+Diff (Sys-Expected):            7 ms
+T4 time:                        1760108106.914 ms
+Time till T4 was set:           0.575 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:56:08
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+Failed to get NTP time
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:57:18
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108241822 ms since epoch
+System time after NTP req:      1760108242215 ms since epoch
+Duration NTP lookup:            393 ms
+NTP Time:                       1760108242134 ms since epoch
+RTT:                            203.977 ms
+Offset:                         20.858 ms
+Expected system time:           1760108242154 ms since epoch
+Diff (Sys-NTP):                 81 ms
+Diff (Sys-Expected):            61 ms
+T4 time:                        1760108242.215 ms
+Time till T4 was set:           0.363 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:58:23
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108307094 ms since epoch
+System time after NTP req:      1760108308269 ms since epoch
+Duration NTP lookup:            1175 ms
+NTP Time:                       1760108307679 ms since epoch
+RTT:                            860.013 ms
+Offset:                         -159.772 ms
+Expected system time:           1760108307519 ms since epoch
+Diff (Sys-NTP):                 590 ms
+Diff (Sys-Expected):            750 ms
+T4 time:                        1760108308.269 ms
+Time till T4 was set:           0.044 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 12:59:30
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108373406 ms since epoch
+System time after NTP req:      1760108373696 ms since epoch
+Duration NTP lookup:            290 ms
+NTP Time:                       1760108373643 ms since epoch
+RTT:                            160.001 ms
+Offset:                         27.426 ms
+Expected system time:           1760108373670 ms since epoch
+Diff (Sys-NTP):                 53 ms
+Diff (Sys-Expected):            26 ms
+T4 time:                        1760108373.696 ms
+Time till T4 was set:           0.381 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 13:00:36
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+System time before NTP req:     1760108440386 ms since epoch
+System time after NTP req:      1760108440682 ms since epoch
+Duration NTP lookup:            296 ms
+NTP Time:                       1760108440608 ms since epoch
+RTT:                            196.347 ms
+Offset:                         24.619 ms
+Expected system time:           1760108440632 ms since epoch
+Diff (Sys-NTP):                 74 ms
+Diff (Sys-Expected):            50 ms
+T4 time:                        1760108440.682 ms
+Time till T4 was set:           0.404 ms
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-10 13:01:42
+Switching modem ON and reconnecting...
