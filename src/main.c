@@ -13,6 +13,7 @@
 #include <zephyr/posix/time.h>
 #include <zephyr/posix/sys/time.h>
 #include <zephyr/posix/unistd.h>  
+#include <nrfx_clock.h>
 
 #define NTP_SERVER "time.aws.com"
 #define NTP_PORT 123
@@ -190,6 +191,11 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
     server_addr.sin_addr = ((struct sockaddr_in *)res->ai_addr)->sin_addr;
     freeaddrinfo(res);
 
+	// Print server IP address
+	char ip_str[INET_ADDRSTRLEN];
+	inet_ntop(AF_INET, &server_addr.sin_addr, ip_str, sizeof(ip_str));
+	printk("NTP Server IP: %s\n", ip_str);
+
     struct timespec send_time, recv_time;
 
     // T1: client send time
@@ -226,11 +232,23 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
 
     // Compute RTT and offset (ms)
     *rtt_ms = ((*T4 - T1) - (T3 - T2)) * 1000.0;
-    *offset_ms = (((T2 - T1) + (T3 - *T4)) / 2.0) * 1000.0;
+    *offset_ms = (((T2 - T1) + (*T4 - T3)) / 2.0) * 1000.0;
 
     // Return NTP server time (ms since epoch)
     *ntp_time_ms = (int64_t)(T3 * 1000);
 
+	// Print all the T1, T2, T3 and T4 times
+	printf("T1 (send):			%lf\n", T1*1000);
+	printf("T2 (recv server):		%lf\n", T2*1000);
+	printf("T3 (send server):		%lf\n", T3*1000);
+	printf("T4 (recv):			%lf\n", *T4*1000);
+
+	// Differences between T1, T2, T3 and T4
+	printf("T4 - T1 (client recv - client send):	%.3f ms\n", (*T4 - T1)*1000);
+	printf("T2 - T1 (server recv - client send):	%.3f ms\n", (T2 - T1)*1000);
+	printf("T3 - T2 (server send - server recv):	%.3f ms\n", (T3 - T2)*1000);
+	printf("T4 - T3 (client recv - server send):	%.3f ms\n", (*T4 - T3)*1000);
+	
     return 0;
 }
 
@@ -265,7 +283,7 @@ int main(void)
 	// We have enabled CONFIG_DATE_TIME_MODEM (use modem as date/time source) and
 	// CONFIG_DATE_TIME_AUTO_UPDATE to trigger date-time update automatically when
 	// LTE is connected. The event handler will show when we be obtain a time fix.
-	date_time_register_handler(date_time_event_handler);
+	// date_time_register_handler(date_time_event_handler);
 
 	printk("Waiting for network... ");
 	err = lte_lc_init_and_connect();
@@ -283,8 +301,8 @@ int main(void)
 	// How this time is obtained depends on the configuration of the Date-Time library.
 	// It can be from the LTE network (CONFIG_DATE_TIME_MODEM) or from NTP (CONFIG_DATE_TIME_NTP).
 	// If both are enabled, the modem time will be used first, then NTP.
-	while (!date_time_is_valid());
-
+	// date_time_update_async(NULL);
+	// while (!date_time_is_valid());
 	
 	// Query Modem result only used for display purposes
 	err = nrf_modem_at_cmd(buf, 50, "AT+CCLK?");
@@ -327,11 +345,23 @@ int main(void)
 	int64_t sys_time_ms_after_ntp = 0;
 	struct tm timeinfo_before_ntp;
 	struct tm timeinfo_after_ntp;
-	int64_t diff_ms = 0; 
+	int64_t diff_sys_exp = 100; // Set these to a large value to not trick the loop exit condition
+	int64_t diff_sys_ntp = 100;
+	int64_t duration = 0;
 	double rtt_ms;
 	double offset_ms;
 	double T4;
+	uint8_t redos;
+	uint64_t sync_timer = 0;
+	uint64_t sync_timer_diff = 0;
+	double T4_to_sys_time = 0;
 
+	int64_t max_duration = 600;
+	int64_t max_diff = 10;
+	int64_t max_diff_rtt_offset = 50;
+	uint8_t max_redos = 3;
+	int64_t min_sync_time_ms = 1000; //60 sec //3600000; // 1 hour
+	
 	// now we lookup the NTP time and compare it with the system time which was set at boot and compute the difference.
 	// the clock will be updated automatically by the Date-Time library every 4 hours (default) or based on CONFIG_DATE_TIME_UPDATE_INTERVAL_SECONDS.
 	while(1) {
@@ -341,97 +371,76 @@ int main(void)
 		int64_t ntp_time_ms;
 		
 		// Test whether the system time is still running correctly after sleeping
-		clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
-		sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
-		if(get_ntp_time_ms_with_rtt(&ntp_time_ms, &rtt_ms, &offset_ms, &T4) == 0)
+		redos = 0;
+		do
 		{
-			// Calculate the expected system time based on the offset
-			int64_t expected_sys_time_ms = ntp_time_ms + offset_ms;
+			// Before we do the NTP lookup we get the current system time
+			clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
+			sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
+			if (get_ntp_time_ms_with_rtt(&ntp_time_ms, &rtt_ms, &offset_ms, &T4) == 0)
+			{
+				// Calculate the expected system time based on the offset
+				int64_t expected_ntp_time_ms = ntp_time_ms + offset_ms;
 
-			// Get the actual system time after NTP lookup
-			clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
-			sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
-			
-			// Calculate the difference between expected and actual system time
-			int64_t diff_ms = sys_time_ms_after_ntp - expected_sys_time_ms;
+				// Get the actual system time after NTP lookup
+				clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
+				sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
+				
+				// Calculate the time from setting T4 to after NTP System time
+				T4_to_sys_time = sys_time_ms_after_ntp - T4*1000;
+				expected_ntp_time_ms = ntp_time_ms + T4_to_sys_time;
+								
+				// Calculate the difference between system time and expected ntp or NTP time
+				diff_sys_exp = sys_time_ms_after_ntp - expected_ntp_time_ms;
+				diff_sys_ntp = sys_time_ms_after_ntp - ntp_time_ms;
+				
+				sync_timer_diff = sys_time_ms_after_ntp - sync_timer;
 
-			// Calcuate the time till T4 was set
-			double time_till_T4_ms = T4*1000 - (double)sys_time_ms_after_ntp;
+				if (sync_timer_diff > min_sync_time_ms) {
+					sync_timer = sys_time_ms_after_ntp;
+					if (1) {//sys_time_ms_after_ntp > ntp_time_ms) {
+						printk("!!!Set system clock BACKWARD to NTP time.!!! ");
+						ntp_ts.tv_sec = expected_ntp_time_ms / 1000;
+						ntp_ts.tv_nsec = (expected_ntp_time_ms % 1000) * 1000000;
+						
+					} else {
+						printk("!!!Set system clock set to NTP time.!!! ");
+						ntp_ts.tv_sec = ntp_time_ms / 1000;
+						ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
+					}
 
-			// Print the results
-			printk("System time before NTP req:	%lld ms since epoch\n", sys_time_ms_before_ntp);
-			printk("System time after NTP req: 	%lld ms since epoch\n", sys_time_ms_after_ntp);
-			printk("Duration NTP lookup: 		%lld ms\n", sys_time_ms_after_ntp - sys_time_ms_before_ntp);
-			printk("NTP Time:                	%lld ms since epoch\n", ntp_time_ms);
-			printf("RTT:                     	%.3f ms\n", rtt_ms);
-			printf("Offset:                  	%.3f ms\n", offset_ms);
-			printk("Expected system time:    	%lld ms since epoch\n", expected_sys_time_ms);
-			printk("Diff (Sys-NTP):         	%lld ms\n", sys_time_ms_after_ntp - ntp_time_ms);
-			printk("Diff (Sys-Expected):     	%lld ms\n", diff_ms);
-			printf("T4 time:                 	%.3f s\n", T4);
-			printf("Time till T4 was set:    	%.3f ms\n", time_till_T4_ms);
+					if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
+						clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
+						printk("And set to %lld ms since epoch\n", ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000);
+					} else {
+						printk("Failed to set system clock from NTP.\n");
+					}
+				}
 
-		}
-		else
-		{
-			printk("Failed to get NTP time\n");
-		}
-
-		// // Set the clock time, till the ntp_time_ms is within 10 ms of the system time
-		// do
-		// {
-		// 	// Before we do the NTP lookup we get the current system time
-		// 	clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
-		// 	sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
-		// 	if (get_ntp_time_ms(&ntp_time_ms) == 0)
-		// 	{
-		// 			// take system time from the clock gained from the modem
-		// 			clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
-		// 			sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
-					
-		// 			// Set the clock time
-		// 			ntp_ts.tv_sec = ntp_time_ms / 1000;
-		// 			ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
-		// 			if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
-		// 				printk("System clock set from NTP time.\n");
-		// 			} else {
-		// 				printk("Failed to set system clock from NTP.\n");
-		// 			}
-			
-		// 			// print the system time
-		// 			char timebuf[40];
-
-		// 			localtime_r(&tp_before_ntp.tv_sec, &timeinfo_before_ntp);
-		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_before_ntp);
-		// 			printk("System Time before: %s.%03ld\n", timebuf, tp_before_ntp.tv_nsec / 1000000);
-
-		// 			localtime_r(&tp_after_ntp.tv_sec, &timeinfo_after_ntp);
-		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &timeinfo_after_ntp);
-		// 			printk("System Time after:  %s.%03ld\n", timebuf, tp_after_ntp.tv_nsec / 1000000);
-		// 			int64_t sys_time_ms = (sys_time_ms_before_ntp + sys_time_ms_after_ntp) / 2; // use the time after NTP lookup
-		// 			printk("Duration NTP lookup: %lld ms\n", sys_time_ms_after_ntp - sys_time_ms_before_ntp);
-		// 			printk("System Time (avg):  %lld ms since epoch\n", sys_time_ms);
-
-		// 			// print the NTP time
-		// 			time_t ntp_sec = ntp_time_ms / 1000;
-		// 			int ntp_ms = ntp_time_ms % 1000;
-		// 			struct tm ntp_tm;
-		// 			localtime_r(&ntp_sec, &ntp_tm);
-		// 			strftime(timebuf, sizeof(timebuf), "%Y-%m-%d %H:%M:%S", &ntp_tm);
-		// 			printk("NTP Time:    %s.%03d\n", timebuf, ntp_ms);
-
-		// 			// print the difference between system and NTP
-		// 			diff_ms = sys_time_ms_after_ntp - ntp_time_ms;
-		// 			printk("Diff (Sys-NTP): %lld ms\n", diff_ms);
-		// 	}
-		// 	else
-		// 	{
-		// 			printk("Failed to get NTP time\n");
-		// 	}
-		// 	//date_time_update_async(NULL);
-
-		// 	k_msleep(10 * 1000);
-		// } while (abs(diff_ms) >= 10);
+				printk("System time before NTP req:	%lld ms since epoch\n", sys_time_ms_before_ntp);
+				printk("System time after NTP req: 	%lld ms since epoch\n", sys_time_ms_after_ntp);
+				printk("Duration NTP lookup: 		%lld ms\n", sys_time_ms_after_ntp - sys_time_ms_before_ntp);
+				printk("NTP Time:                	%lld ms since epoch\n", ntp_time_ms);
+				printf("RTT:                     	%.3f ms\n", rtt_ms);
+				printf("Offset:                  	%.3f ms\n", offset_ms);
+				printf("Diff (RTT-Offset*2):     	%.3f ms\n", (rtt_ms - offset_ms*2));
+				printk("Expected NTP time:    		%lld ms since epoch\n", expected_ntp_time_ms);
+				printk("Diff (Sys-NTP):         	%lld ms\n", diff_sys_ntp);
+				printk("Diff (Sys-Expected):     	%lld ms\n", diff_sys_exp);
+				printk("Diff (Expected-NTP):       	%lld ms\n", expected_ntp_time_ms - ntp_time_ms);
+				printf("T4 time:                 	%.3f ms\n", T4*1000);
+				printf("Time till T4 was set:    	%.3f ms\n", T4_to_sys_time);
+			}
+			else
+			{
+				printk("Failed to get NTP time\n");
+			}
+			redos++;
+			if (abs((rtt_ms - offset_ms*2)) > max_diff_rtt_offset) {
+				k_msleep(10 * 1000); // sleep 10 seconds before next NTP query
+			}
+		} while (abs((rtt_ms - offset_ms*2)) > max_diff_rtt_offset && redos < max_redos);
+		printk("redos:                		%d\n", redos);
 
 		printf("\n");
 		
@@ -441,8 +450,8 @@ int main(void)
 		if (err) {
 			printk("Failed to switch modem off, error: %d\n", err);
 		}
-		
-		// Sleep for 60 seconds with modem off
+
+		// Sleep for 1 minute with modem off
 		k_msleep(1 * 60000);
 
 		//first we print the current clock time to signal the start of an ntp lookup
