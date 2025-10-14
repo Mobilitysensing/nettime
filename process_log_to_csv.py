@@ -1,5 +1,6 @@
 import re
 import csv
+import matplotlib.pyplot as plt
 
 # Input and output filenames
 input_file = "nrf9160DK Tim (VCOM0).log"
@@ -8,49 +9,91 @@ output_file = "ntp_data.csv"
 # Regular expressions to match lines of interest
 patterns = {
     "t": re.compile(r"Update Trigger:\s*(.*)"),
-    "System time before NTP req": re.compile(r"System time before NTP req:\s*(\d+)"),
-    "System time after NTP req": re.compile(r"System time after NTP req:\s*(\d+)"),
-    "Duration NTP lookup": re.compile(r"Duration NTP lookup:\s*([\d.]+)"),
-    "NTP Time": re.compile(r"NTP Time:\s*(\d+)"),
-    "RTT": re.compile(r"RTT:\s*([\d.]+)"),
-    "Offset": re.compile(r"Offset:\s*([\d.]+)"),
-    "Expected system time": re.compile(r"Expected system time:\s*(\d+)"),
+    "T1 (send)": re.compile(r"T1 \(send\):\s*([-\d.]+)"),
+    "T2 (recv server)": re.compile(r"T2 \(recv server\):\s*([-\d.]+)"),
+    "T3 (send server)": re.compile(r"T3 \(send server\):\s*([-\d.]+)"),
+    "T4 (recv)": re.compile(r"T4 \(recv\):\s*([-\d.]+)"),
+    "T4 - T1 (client recv - client send)": re.compile(r"T4 - T1 \(client recv - client send\):\s*([-\d.]+)"),
+    "T2 - T1 (server recv - client send)": re.compile(r"T2 - T1 \(server recv - client send\):\s*([-\d.]+)"),
+    "T3 - T2 (server send - server recv)": re.compile(r"T3 - T2 \(server send - server recv\):\s*([-\d.]+)"),
+    "T4 - T3 (client recv - server send)": re.compile(r"T4 - T3 \(client recv - server send\):\s*([-\d.]+)"),
+    "System time before NTP req": re.compile(r"System time before NTP req:\s*([-\d]+)"),
+    "System time after NTP req": re.compile(r"System time after NTP req:\s*([-\d]+)"),
+    "Duration NTP lookup": re.compile(r"Duration NTP lookup:\s*([-\d.]+)"),
+    "NTP Time": re.compile(r"NTP Time:\s*([-\d]+)"),
+    "RTT": re.compile(r"RTT:\s*([-\d.]+)"),
+    "Offset": re.compile(r"Offset:\s*([-\d.]+)"),
+    "SS_CR": re.compile(r"SS_CR:\s*([-\d.]+)"),
+    "From T4 to sys time": re.compile(r"From T4 to sys time:\s*([-\d.]+)"),
+    "Expected NTP time": re.compile(r"Expected NTP time:\s*([-\d]+)"),
     "Diff (Sys-NTP)": re.compile(r"Diff \(Sys-NTP\):\s*([-\d.]+)"),
     "Diff (Sys-Expected)": re.compile(r"Diff \(Sys-Expected\):\s*([-\d.]+)"),
-    "T4 time": re.compile(r"T4 time:\s*([\d.]+)"),
-    "Time till T4 was set": re.compile(r"Time till T4 was set:\s*([-\d.]+)"),
+    "Diff (Expected-NTP)": re.compile(r"Diff \(Expected-NTP\):\s*([-\d.]+)"),
+    "redos": re.compile(r"redos:\s*([-\d]+)"),
 }
 
-# Columns for CSV
 columns = list(patterns.keys())
 
 rows = []
 current_entry = {}
 
+# --- Parse the log file ---
 with open(input_file, "r", encoding="utf-8") as f:
     for line in f:
         line = line.strip()
-
-        # # Replace all "." with "," for decimal consistency
-        # line = line.replace(".", ",")
         for key, pattern in patterns.items():
             match = pattern.search(line)
             if match:
                 current_entry[key] = match.group(1)
-                # When we find a new "Update Trigger", start a new entry
+                # When we find a new Update Trigger, finalize the previous block
                 if key == "t" and len(current_entry) > 1:
-                    rows.append(current_entry)
+                    # Only save if NTP succeeded
+                    if "NTP Time" in current_entry:
+                        rows.append(current_entry)
                     current_entry = {"t": match.group(1)}
 
-# Append the last entry if not empty
-if current_entry:
+# Add the final block if valid
+if current_entry and "NTP Time" in current_entry:
     rows.append(current_entry)
 
-# Write to CSV
+# --- Write CSV (replace . with , for Excel) ---
 with open(output_file, "w", newline="", encoding="utf-8") as csvfile:
     writer = csv.DictWriter(csvfile, fieldnames=columns, delimiter=';')
     writer.writeheader()
     for row in rows:
+        for k, v in row.items():
+            if re.match(r"^-?\d+(\.\d+)?$", v):
+                row[k] = v.replace('.', ',')
         writer.writerow(row)
 
-print(f"✅ Processed {len(rows)} entries and saved to {output_file}")
+print(f"✅ Processed {len(rows)} valid NTP entries and saved to {output_file}")
+
+# --- Plot the three Diff values ---
+system_time = []
+diff_sys_ntp = []
+diff_sys_expected = []
+diff_expected_ntp = []
+
+for row in rows:
+    try:
+        system_time.append(float(row.get("System time after NTP req", 0)))
+        diff_sys_ntp.append(float(row.get("Diff (Sys-NTP)", 0)))
+        diff_sys_expected.append(float(row.get("Diff (Sys-Expected)", 0)))
+        diff_expected_ntp.append(float(row.get("Diff (Expected-NTP)", 0)))
+    except (ValueError, TypeError):
+        continue
+
+if system_time:
+    plt.figure(figsize=(10, 6))
+    plt.plot(system_time, diff_sys_ntp, label="Diff (Sys-NTP)")
+    plt.plot(system_time, diff_sys_expected, label="Diff (Sys-Expected)")
+    plt.plot(system_time, diff_expected_ntp, label="Diff (Expected-NTP)")
+    plt.xlabel("System time after NTP req [ms since epoch]")
+    plt.ylabel("Difference [ms]")
+    plt.title("NTP Time Differences (Valid Lookups Only)")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
+else:
+    print("⚠️ No valid data found for plotting.")
