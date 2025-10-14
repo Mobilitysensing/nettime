@@ -162,7 +162,7 @@ int get_ntp_time_ms(int64_t *ntp_time_ms)
     return 0;
 }
 
-int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offset_ms, double *T4)
+int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offset_ms, double *T4, double *SS_CR)
 {
     struct sockaddr_in server_addr;
     int sock;
@@ -171,8 +171,10 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
     packet[0] = 0x1B; // NTP client request
 
     sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-    if (sock < 0)
+    if (sock < 0) {
+		printk("Error creating socket\n");
         return -1;
+    }
 
     struct timeval timeout = {.tv_sec = 5, .tv_usec = 0};
     setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
@@ -183,6 +185,7 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
     hints.ai_socktype = SOCK_DGRAM;
     if (getaddrinfo(NTP_SERVER, NULL, &hints, &res) != 0 || !res) {
         close(sock);
+		printk("DNS lookup failed for %s\n", NTP_SERVER);
         return -1;
     }
 
@@ -211,8 +214,10 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
     //clock_gettime(CLOCK_MONOTONIC, &recv_time);
 	clock_gettime(CLOCK_REALTIME, &recv_time);
     close(sock);
-    if (recv_len < 0)
+    if (recv_len < 0) {
+        printk("Error receiving NTP response\n");
         return -1;
+    }
 
     // Convert to doubles (fractional seconds)
     // double offset = get_realtime_monotonic_offset();
@@ -232,7 +237,9 @@ int get_ntp_time_ms_with_rtt(int64_t *ntp_time_ms, double *rtt_ms, double *offse
 
     // Compute RTT and offset (ms)
     *rtt_ms = ((*T4 - T1) - (T3 - T2)) * 1000.0;
-    *offset_ms = (((T2 - T1) + (*T4 - T3)) / 2.0) * 1000.0;
+	*SS_CR = (*T4 - T3) * 1000;
+    //*offset_ms = (((T2 - T1) + (*T4 - T3)) / 2.0) * 1000.0;
+	*offset_ms = (((T2 - T1) + (T3 - *T4)) / 2.0) * 1000.0;
 
     // Return NTP server time (ms since epoch)
     *ntp_time_ms = (int64_t)(T3 * 1000);
@@ -345,6 +352,8 @@ int main(void)
 	int64_t sys_time_ms_after_ntp = 0;
 	struct tm timeinfo_before_ntp;
 	struct tm timeinfo_after_ntp;
+	int64_t expected_ntp_time_ms = 0;
+	int64_t ntp_time_mss = 0;
 	int64_t diff_sys_exp = 100; // Set these to a large value to not trick the loop exit condition
 	int64_t diff_sys_ntp = 100;
 	int64_t duration = 0;
@@ -355,12 +364,13 @@ int main(void)
 	uint64_t sync_timer = 0;
 	uint64_t sync_timer_diff = 0;
 	double T4_to_sys_time = 0;
+	double SS_CR = 0;
 
 	int64_t max_duration = 600;
-	int64_t max_diff = 10;
-	int64_t max_diff_rtt_offset = 50;
-	uint8_t max_redos = 3;
-	int64_t min_sync_time_ms = 1000; //60 sec //3600000; // 1 hour
+	int64_t max_diff = 20;
+	int64_t max_rtt = 200; // max 200 ms roundtrip time
+	uint8_t max_redos = 1;
+	int64_t min_sync_time_ms = 120000; //120 sec //3600000; // 1 hour
 	
 	// now we lookup the NTP time and compare it with the system time which was set at boot and compute the difference.
 	// the clock will be updated automatically by the Date-Time library every 4 hours (default) or based on CONFIG_DATE_TIME_UPDATE_INTERVAL_SECONDS.
@@ -368,8 +378,6 @@ int main(void)
 
 		printk("Getting NTP time...\n");
 
-		int64_t ntp_time_ms;
-		
 		// Test whether the system time is still running correctly after sleeping
 		redos = 0;
 		do
@@ -377,18 +385,28 @@ int main(void)
 			// Before we do the NTP lookup we get the current system time
 			clock_gettime(CLOCK_REALTIME, &tp_before_ntp);
 			sys_time_ms_before_ntp = ((int64_t)tp_before_ntp.tv_sec) * 1000 + tp_before_ntp.tv_nsec / 1000000;
-			if (get_ntp_time_ms_with_rtt(&ntp_time_ms, &rtt_ms, &offset_ms, &T4) == 0)
+			if (get_ntp_time_ms_with_rtt(&ntp_time_ms, &rtt_ms, &offset_ms, &T4, &SS_CR) == 0)
 			{
 				// Calculate the expected system time based on the offset
-				int64_t expected_ntp_time_ms = ntp_time_ms + offset_ms;
+				// expected_ntp_time_ms = ntp_time_ms + rtt_ms/2 + offset_ms;
+				expected_ntp_time_ms = ntp_time_ms + SS_CR + offset_ms;
 
 				// Get the actual system time after NTP lookup
 				clock_gettime(CLOCK_REALTIME, &tp_after_ntp);
 				sys_time_ms_after_ntp = ((int64_t)tp_after_ntp.tv_sec) * 1000 + tp_after_ntp.tv_nsec / 1000000;
-				
+
+				if (abs(rtt_ms) > max_rtt) {
+					printf("rtt_ms %.3f too large, redo NTP lookup\n", rtt_ms);
+					printk("Before: %lld ms, After: %lld ms\n", sys_time_ms_before_ntp, sys_time_ms_after_ntp);
+					diff_sys_exp = max_diff + 1; // force a redo
+					k_msleep(10 * 1000);
+					redos++;
+					continue;
+				}
+
 				// Calculate the time from setting T4 to after NTP System time
 				T4_to_sys_time = sys_time_ms_after_ntp - T4*1000;
-				expected_ntp_time_ms = ntp_time_ms + T4_to_sys_time;
+				expected_ntp_time_ms = expected_ntp_time_ms + T4_to_sys_time;
 								
 				// Calculate the difference between system time and expected ntp or NTP time
 				diff_sys_exp = sys_time_ms_after_ntp - expected_ntp_time_ms;
@@ -398,15 +416,15 @@ int main(void)
 
 				if (sync_timer_diff > min_sync_time_ms) {
 					sync_timer = sys_time_ms_after_ntp;
-					if (1) {//sys_time_ms_after_ntp > ntp_time_ms) {
-						printk("!!!Set system clock BACKWARD to NTP time.!!! ");
+					if (sys_time_ms_after_ntp > ntp_time_ms) {
+						printk("!!!Set system clock to EXPECTED time!!! ");
 						ntp_ts.tv_sec = expected_ntp_time_ms / 1000;
 						ntp_ts.tv_nsec = (expected_ntp_time_ms % 1000) * 1000000;
 						
 					} else {
 						printk("!!!Set system clock set to NTP time.!!! ");
-						ntp_ts.tv_sec = ntp_time_ms / 1000;
-						ntp_ts.tv_nsec = (ntp_time_ms % 1000) * 1000000;
+						ntp_ts.tv_sec = (ntp_time_ms + (int64_t)T4_to_sys_time) / 1000;
+						ntp_ts.tv_nsec = ((ntp_time_ms + (int64_t)T4_to_sys_time) % 1000) * 1000000;
 					}
 
 					if (clock_settime(CLOCK_REALTIME, &ntp_ts) == 0) {
@@ -423,23 +441,22 @@ int main(void)
 				printk("NTP Time:                	%lld ms since epoch\n", ntp_time_ms);
 				printf("RTT:                     	%.3f ms\n", rtt_ms);
 				printf("Offset:                  	%.3f ms\n", offset_ms);
-				printf("Diff (RTT-Offset*2):     	%.3f ms\n", (rtt_ms - offset_ms*2));
+				printf("SS_CR:                  	%.3f ms\n", SS_CR);
+				printf("From T4 to sys time:    	%.3f ms\n", T4_to_sys_time);
 				printk("Expected NTP time:    		%lld ms since epoch\n", expected_ntp_time_ms);
 				printk("Diff (Sys-NTP):         	%lld ms\n", diff_sys_ntp);
 				printk("Diff (Sys-Expected):     	%lld ms\n", diff_sys_exp);
 				printk("Diff (Expected-NTP):       	%lld ms\n", expected_ntp_time_ms - ntp_time_ms);
-				printf("T4 time:                 	%.3f ms\n", T4*1000);
-				printf("Time till T4 was set:    	%.3f ms\n", T4_to_sys_time);
 			}
 			else
 			{
 				printk("Failed to get NTP time\n");
 			}
 			redos++;
-			if (abs((rtt_ms - offset_ms*2)) > max_diff_rtt_offset) {
+			if (abs(diff_sys_exp) > max_diff) {
 				k_msleep(10 * 1000); // sleep 10 seconds before next NTP query
 			}
-		} while (abs((rtt_ms - offset_ms*2)) > max_diff_rtt_offset && redos < max_redos);
+		} while (abs(diff_sys_exp) > max_diff && redos < max_redos);
 		printk("redos:                		%d\n", redos);
 
 		printf("\n");
