@@ -370,7 +370,7 @@ int main(void)
 	int64_t max_diff = 20;
 	int64_t max_rtt = 200; // max 200 ms roundtrip time
 	uint8_t max_redos = 1;
-	int64_t min_sync_time_ms = 120000; //120 sec //3600000; // 1 hour
+	int64_t min_sync_time_ms = 3600000; // minimum time between syncs 1 hour
 	
 	// now we lookup the NTP time and compare it with the system time which was set at boot and compute the difference.
 	// the clock will be updated automatically by the Date-Time library every 4 hours (default) or based on CONFIG_DATE_TIME_UPDATE_INTERVAL_SECONDS.

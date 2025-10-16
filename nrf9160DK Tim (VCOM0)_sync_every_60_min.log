@@ -1,0 +1,2036 @@
+Getting NTP time...
+NTP Server IP: 35.178.178.65
+T1 (send):                      1760479590478.159180
+T2 (recv server):               1760479590543.275146
+T3 (send server):               1760479590543.278320
+T4 (recv):                      1760479590659.677734
+T4 - T1 (client recv - client send):    181.519 ms
+T2 - T1 (server recv - client send):    65.116 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    116.400 ms
+System time before NTP req:     1760479589698 ms since epoch
+System time after NTP req:      1760479590691 ms since epoch
+Duration NTP lookup:            993 ms
+NTP Time:                       1760479590543 ms since epoch
+RTT:                            181.515 ms
+Offset:                         -25.642 ms
+SS_CR:                          116.400 ms
+From T4 to sys time:            31.322 ms
+Expected NTP time:              1760479590664 ms since epoch
+Diff (Sys-NTP):                 148 ms
+Diff (Sys-Expected):            27 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:07:42
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760479700457.773438
+T2 (recv server):               1760479700625.852051
+T3 (send server):               1760479700625.855957
+T4 (recv):                      1760479700804.514160
+T4 - T1 (client recv - client send):    346.741 ms
+T2 - T1 (server recv - client send):    168.079 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    178.658 ms
+rtt_ms 346.737 too large, redo NTP lookup
+Before: 1760479700111 ms, After: 1760479700836 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:09:35
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760479779699.808350
+T2 (recv server):               1760479779757.976074
+T3 (send server):               1760479779757.979004
+T4 (recv):                      1760479779856.485596
+T4 - T1 (client recv - client send):    156.677 ms
+T2 - T1 (server recv - client send):    58.168 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    98.507 ms
+System time before NTP req:     1760479779575 ms since epoch
+System time after NTP req:      1760479779888 ms since epoch
+Duration NTP lookup:            313 ms
+NTP Time:                       1760479779757 ms since epoch
+RTT:                            156.674 ms
+Offset:                         -20.169 ms
+SS_CR:                          98.507 ms
+From T4 to sys time:            31.514 ms
+Expected NTP time:              1760479779866 ms since epoch
+Diff (Sys-NTP):                 131 ms
+Diff (Sys-Expected):            22 ms
+Diff (Expected-NTP):            109 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:10:51
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+T1 (send):                      1760479866113.687744
+T2 (recv server):               1760479866160.107178
+T3 (send server):               1760479866160.110107
+T4 (recv):                      1760479866431.040039
+T4 - T1 (client recv - client send):    317.352 ms
+T2 - T1 (server recv - client send):    46.419 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    270.930 ms
+rtt_ms 317.349 too large, redo NTP lookup
+Before: 1760479860770 ms, After: 1760479866462 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:12:18
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760479943929.422607
+T2 (recv server):               1760479943920.413086
+T3 (send server):               1760479943920.416260
+T4 (recv):                      1760479944130.808105
+T4 - T1 (client recv - client send):    201.385 ms
+T2 - T1 (server recv - client send):    -9.010 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    210.392 ms
+rtt_ms 201.382 too large, redo NTP lookup
+Before: 1760479943650 ms, After: 1760479944162 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:13:37
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760480055334.848633
+T2 (recv server):               1760480055516.126709
+T3 (send server):               1760480055516.129883
+T4 (recv):                      1760480056048.013916
+T4 - T1 (client recv - client send):    713.165 ms
+T2 - T1 (server recv - client send):    181.278 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    531.884 ms
+rtt_ms 713.162 too large, redo NTP lookup
+Before: 1760480051350 ms, After: 1760480056080 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:15:29
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760480168343.027344
+T2 (recv server):               1760480168372.889893
+T3 (send server):               1760480168372.893066
+T4 (recv):                      1760480168499.033203
+T4 - T1 (client recv - client send):    156.006 ms
+T2 - T1 (server recv - client send):    29.863 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    126.140 ms
+System time before NTP req:     1760480168221 ms since epoch
+System time after NTP req:      1760480168530 ms since epoch
+Duration NTP lookup:            309 ms
+NTP Time:                       1760480168372 ms since epoch
+RTT:                            156.003 ms
+Offset:                         -48.139 ms
+SS_CR:                          126.140 ms
+From T4 to sys time:            30.967 ms
+Expected NTP time:              1760480168480 ms since epoch
+Diff (Sys-NTP):                 158 ms
+Diff (Sys-Expected):            50 ms
+Diff (Expected-NTP):            108 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:17:21
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760480247223.489990
+T2 (recv server):               1760480249673.145508
+T3 (send server):               1760480249673.148926
+T4 (recv):                      1760480249801.157227
+T4 - T1 (client recv - client send):    2577.667 ms
+T2 - T1 (server recv - client send):    2449.656 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    128.008 ms
+rtt_ms 2577.664 too large, redo NTP lookup
+Before: 1760480246707 ms, After: 1760480249833 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:18:41
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+Error receiving NTP response
+Failed to get NTP time
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:20:21
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.10.212.175
+Error receiving NTP response
+Failed to get NTP time
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:21:45
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760480508401.163330
+T2 (recv server):               1760480508393.122803
+T3 (send server):               1760480508393.124756
+T4 (recv):                      1760480508540.506592
+T4 - T1 (client recv - client send):    139.343 ms
+T2 - T1 (server recv - client send):    -8.040 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    147.382 ms
+System time before NTP req:     1760480508223 ms since epoch
+System time after NTP req:      1760480508572 ms since epoch
+Duration NTP lookup:            349 ms
+NTP Time:                       1760480508393 ms since epoch
+RTT:                            139.341 ms
+Offset:                         -77.711 ms
+SS_CR:                          147.382 ms
+From T4 to sys time:            31.493 ms
+Expected NTP time:              1760480508493 ms since epoch
+Diff (Sys-NTP):                 179 ms
+Diff (Sys-Expected):            79 ms
+Diff (Expected-NTP):            100 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:23:00
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.178.178.65
+T1 (send):                      1760480584600.504150
+T2 (recv server):               1760480584951.045654
+T3 (send server):               1760480584951.048584
+T4 (recv):                      1760480585097.543945
+T4 - T1 (client recv - client send):    497.040 ms
+T2 - T1 (server recv - client send):    350.542 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    146.495 ms
+rtt_ms 497.037 too large, redo NTP lookup
+Before: 1760480584416 ms, After: 1760480585129 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:24:18
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.178.178.65
+Error receiving NTP response
+Failed to get NTP time
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:25:53
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760480764727.243652
+T2 (recv server):               1760480764716.683594
+T3 (send server):               1760480764716.686523
+T4 (recv):                      1760480764922.586670
+T4 - T1 (client recv - client send):    195.343 ms
+T2 - T1 (server recv - client send):    -10.560 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    205.900 ms
+System time before NTP req:     1760480764301 ms since epoch
+System time after NTP req:      1760480764954 ms since epoch
+Duration NTP lookup:            653 ms
+NTP Time:                       1760480764716 ms since epoch
+RTT:                            195.340 ms
+Offset:                         -108.230 ms
+SS_CR:                          205.900 ms
+From T4 to sys time:            31.413 ms
+Expected NTP time:              1760480764844 ms since epoch
+Diff (Sys-NTP):                 238 ms
+Diff (Sys-Expected):            110 ms
+Diff (Expected-NTP):            128 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:27:17
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760481735097.086182
+T2 (recv server):               1760481735126.935303
+T3 (send server):               1760481735126.937744
+T4 (recv):                      1760481735374.613037
+T4 - T1 (client recv - client send):    277.527 ms
+T2 - T1 (server recv - client send):    29.849 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    247.675 ms
+rtt_ms 277.524 too large, redo NTP lookup
+Before: 1760481734866 ms, After: 1760481735406 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:43:25
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760481811218.088379
+T2 (recv server):               1760481811185.358154
+T3 (send server):               1760481811185.360352
+T4 (recv):                      1760481811470.590820
+T4 - T1 (client recv - client send):    252.502 ms
+T2 - T1 (server recv - client send):    -32.730 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    285.230 ms
+rtt_ms 252.500 too large, redo NTP lookup
+Before: 1760481810976 ms, After: 1760481811502 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:44:42
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.178.178.65
+T1 (send):                      1760481887810.251465
+T2 (recv server):               1760481887782.926758
+T3 (send server):               1760481887782.929688
+T4 (recv):                      1760481887977.609863
+T4 - T1 (client recv - client send):    167.358 ms
+T2 - T1 (server recv - client send):    -27.325 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    194.680 ms
+!!!Set system clock to EXPECTED time!!! And set to 1760481887896 ms since epoch
+System time before NTP req:     1760481887644 ms since epoch
+System time after NTP req:      1760481888009 ms since epoch
+Duration NTP lookup:            365 ms
+NTP Time:                       1760481887782 ms since epoch
+RTT:                            167.356 ms
+Offset:                         -111.002 ms
+SS_CR:                          194.680 ms
+From T4 to sys time:            31.390 ms
+Expected NTP time:              1760481887896 ms since epoch
+Diff (Sys-NTP):                 227 ms
+Diff (Sys-Expected):            113 ms
+Diff (Expected-NTP):            114 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:45:59
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760481964601.169678
+T2 (recv server):               1760481964684.887695
+T3 (send server):               1760481964684.891846
+T4 (recv):                      1760481964781.681152
+T4 - T1 (client recv - client send):    180.511 ms
+T2 - T1 (server recv - client send):    83.718 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    96.789 ms
+System time before NTP req:     1760481964379 ms since epoch
+System time after NTP req:      1760481964813 ms since epoch
+Duration NTP lookup:            434 ms
+NTP Time:                       1760481964684 ms since epoch
+RTT:                            180.507 ms
+Offset:                         -6.536 ms
+SS_CR:                          96.789 ms
+From T4 to sys time:            31.319 ms
+Expected NTP time:              1760481964805 ms since epoch
+Diff (Sys-NTP):                 129 ms
+Diff (Sys-Expected):            8 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:47:05
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760482031427.921387
+T2 (recv server):               1760482031499.687744
+T3 (send server):               1760482031499.690186
+T4 (recv):                      1760482031638.431641
+T4 - T1 (client recv - client send):    210.510 ms
+T2 - T1 (server recv - client send):    71.766 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    138.741 ms
+rtt_ms 210.508 too large, redo NTP lookup
+Before: 1760482031231 ms, After: 1760482031670 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:48:21
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760482113493.076416
+T2 (recv server):               1760482113574.764404
+T3 (send server):               1760482113574.766602
+T4 (recv):                      1760482113702.610107
+T4 - T1 (client recv - client send):    209.534 ms
+T2 - T1 (server recv - client send):    81.688 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    127.843 ms
+rtt_ms 209.532 too large, redo NTP lookup
+Before: 1760482113248 ms, After: 1760482113734 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:49:43
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760482195715.244385
+T2 (recv server):               1760482195797.696045
+T3 (send server):               1760482195797.698730
+T4 (recv):                      1760482195957.767578
+T4 - T1 (client recv - client send):    242.523 ms
+T2 - T1 (server recv - client send):    82.452 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    160.069 ms
+rtt_ms 242.521 too large, redo NTP lookup
+Before: 1760482195431 ms, After: 1760482195989 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:51:06
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+T1 (send):                      1760482272184.391113
+T2 (recv server):               1760482272263.455566
+T3 (send server):               1760482272263.458984
+T4 (recv):                      1760482272379.764648
+T4 - T1 (client recv - client send):    195.374 ms
+T2 - T1 (server recv - client send):    79.065 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    116.306 ms
+System time before NTP req:     1760482271917 ms since epoch
+System time after NTP req:      1760482272411 ms since epoch
+Duration NTP lookup:            494 ms
+NTP Time:                       1760482272263 ms since epoch
+RTT:                            195.370 ms
+Offset:                         -18.620 ms
+SS_CR:                          116.306 ms
+From T4 to sys time:            31.235 ms
+Expected NTP time:              1760482272391 ms since epoch
+Diff (Sys-NTP):                 148 ms
+Diff (Sys-Expected):            20 ms
+Diff (Expected-NTP):            128 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:52:13
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760482338761.112305
+T2 (recv server):               1760482338828.880371
+T3 (send server):               1760482338828.884033
+T4 (recv):                      1760482338991.520020
+T4 - T1 (client recv - client send):    230.408 ms
+T2 - T1 (server recv - client send):    67.768 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    162.636 ms
+rtt_ms 230.404 too large, redo NTP lookup
+Before: 1760482338510 ms, After: 1760482339023 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:53:29
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760482415627.994629
+T2 (recv server):               1760482415689.366699
+T3 (send server):               1760482415689.369141
+T4 (recv):                      1760482415808.567139
+T4 - T1 (client recv - client send):    180.573 ms
+T2 - T1 (server recv - client send):    61.372 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    119.198 ms
+System time before NTP req:     1760482415431 ms since epoch
+System time after NTP req:      1760482415840 ms since epoch
+Duration NTP lookup:            409 ms
+NTP Time:                       1760482415689 ms since epoch
+RTT:                            180.570 ms
+Offset:                         -28.913 ms
+SS_CR:                          119.198 ms
+From T4 to sys time:            31.433 ms
+Expected NTP time:              1760482415810 ms since epoch
+Diff (Sys-NTP):                 151 ms
+Diff (Sys-Expected):            30 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:54:46
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760482492310.031982
+T2 (recv server):               1760482492379.415039
+T3 (send server):               1760482492379.417969
+T4 (recv):                      1760482492490.573975
+T4 - T1 (client recv - client send):    180.542 ms
+T2 - T1 (server recv - client send):    69.383 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    111.156 ms
+System time before NTP req:     1760482492083 ms since epoch
+System time after NTP req:      1760482492522 ms since epoch
+Duration NTP lookup:            439 ms
+NTP Time:                       1760482492379 ms since epoch
+RTT:                            180.539 ms
+Offset:                         -20.886 ms
+SS_CR:                          111.156 ms
+From T4 to sys time:            31.426 ms
+Expected NTP time:              1760482492500 ms since epoch
+Diff (Sys-NTP):                 143 ms
+Diff (Sys-Expected):            22 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:56:04
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760482568937.076660
+T2 (recv server):               1760482569005.879883
+T3 (send server):               1760482569005.882568
+T4 (recv):                      1760482569107.578369
+T4 - T1 (client recv - client send):    170.502 ms
+T2 - T1 (server recv - client send):    68.803 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    101.696 ms
+System time before NTP req:     1760482568786 ms since epoch
+System time after NTP req:      1760482569139 ms since epoch
+Duration NTP lookup:            353 ms
+NTP Time:                       1760482569005 ms since epoch
+RTT:                            170.499 ms
+Offset:                         -16.446 ms
+SS_CR:                          101.696 ms
+From T4 to sys time:            31.422 ms
+Expected NTP time:              1760482569121 ms since epoch
+Diff (Sys-NTP):                 134 ms
+Diff (Sys-Expected):            18 ms
+Diff (Expected-NTP):            116 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:57:09
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760482635593.906494
+T2 (recv server):               1760482635651.505615
+T3 (send server):               1760482635651.509033
+T4 (recv):                      1760482635774.326416
+T4 - T1 (client recv - client send):    180.420 ms
+T2 - T1 (server recv - client send):    57.599 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    122.817 ms
+System time before NTP req:     1760482635367 ms since epoch
+System time after NTP req:      1760482635806 ms since epoch
+Duration NTP lookup:            439 ms
+NTP Time:                       1760482635651 ms since epoch
+RTT:                            180.417 ms
+Offset:                         -32.609 ms
+SS_CR:                          122.817 ms
+From T4 to sys time:            31.674 ms
+Expected NTP time:              1760482635772 ms since epoch
+Diff (Sys-NTP):                 155 ms
+Diff (Sys-Expected):            34 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:58:26
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760482712355.808350
+T2 (recv server):               1760482712419.616699
+T3 (send server):               1760482712419.619629
+T4 (recv):                      1760482712551.364990
+T4 - T1 (client recv - client send):    195.557 ms
+T2 - T1 (server recv - client send):    63.808 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    131.745 ms
+System time before NTP req:     1760482712159 ms since epoch
+System time after NTP req:      1760482712583 ms since epoch
+Duration NTP lookup:            424 ms
+NTP Time:                       1760482712419 ms since epoch
+RTT:                            195.554 ms
+Offset:                         -33.968 ms
+SS_CR:                          131.745 ms
+From T4 to sys time:            31.635 ms
+Expected NTP time:              1760482712547 ms since epoch
+Diff (Sys-NTP):                 164 ms
+Diff (Sys-Expected):            36 ms
+Diff (Expected-NTP):            128 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 20:59:42
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760482789157.932373
+T2 (recv server):               1760482789213.893555
+T3 (send server):               1760482789213.897461
+T4 (recv):                      1760482789338.382812
+T4 - T1 (client recv - client send):    180.450 ms
+T2 - T1 (server recv - client send):    55.961 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    124.485 ms
+System time before NTP req:     1760482788985 ms since epoch
+System time after NTP req:      1760482789370 ms since epoch
+Duration NTP lookup:            385 ms
+NTP Time:                       1760482789213 ms since epoch
+RTT:                            180.447 ms
+Offset:                         -34.262 ms
+SS_CR:                          124.485 ms
+From T4 to sys time:            31.617 ms
+Expected NTP time:              1760482789334 ms since epoch
+Diff (Sys-NTP):                 157 ms
+Diff (Sys-Expected):            36 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:00:59
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760482866347.873779
+T2 (recv server):               1760482866406.890869
+T3 (send server):               1760482866406.894043
+T4 (recv):                      1760482866557.376953
+T4 - T1 (client recv - client send):    209.503 ms
+T2 - T1 (server recv - client send):    59.017 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    150.483 ms
+rtt_ms 209.500 too large, redo NTP lookup
+Before: 1760482866095 ms, After: 1760482866589 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:02:16
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.176.149.124
+T1 (send):                      1760482942907.138916
+T2 (recv server):               1760482942959.738281
+T3 (send server):               1760482942959.741699
+T4 (recv):                      1760482943132.419678
+T4 - T1 (client recv - client send):    225.281 ms
+T2 - T1 (server recv - client send):    52.599 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    172.678 ms
+rtt_ms 225.277 too large, redo NTP lookup
+Before: 1760482942645 ms, After: 1760482943164 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:03:33
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760483024833.042236
+T2 (recv server):               1760483024910.359131
+T3 (send server):               1760483024910.362061
+T4 (recv):                      1760483025074.558350
+T4 - T1 (client recv - client send):    241.516 ms
+T2 - T1 (server recv - client send):    77.317 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    164.196 ms
+rtt_ms 241.513 too large, redo NTP lookup
+Before: 1760483024563 ms, After: 1760483025106 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:04:55
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760483101511.142822
+T2 (recv server):               1760483101568.753174
+T3 (send server):               1760483101568.756836
+T4 (recv):                      1760483101721.561523
+T4 - T1 (client recv - client send):    210.419 ms
+T2 - T1 (server recv - client send):    57.611 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    152.805 ms
+rtt_ms 210.415 too large, redo NTP lookup
+Before: 1760483101313 ms, After: 1760483101753 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:06:12
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760483178448.307129
+T2 (recv server):               1760483178508.382324
+T3 (send server):               1760483178508.386230
+T4 (recv):                      1760483178674.594971
+T4 - T1 (client recv - client send):    226.288 ms
+T2 - T1 (server recv - client send):    60.075 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    166.209 ms
+rtt_ms 226.284 too large, redo NTP lookup
+Before: 1760483178195 ms, After: 1760483178706 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:07:30
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.176.149.124
+T1 (send):                      1760483265035.617920
+T2 (recv server):               1760483265086.001953
+T3 (send server):               1760483265086.004883
+T4 (recv):                      1760483265256.870361
+T4 - T1 (client recv - client send):    221.252 ms
+T2 - T1 (server recv - client send):    50.384 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    170.865 ms
+rtt_ms 221.249 too large, redo NTP lookup
+Before: 1760483264852 ms, After: 1760483265288 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:08:55
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760483341886.356445
+T2 (recv server):               1760483341931.144775
+T3 (send server):               1760483341931.147461
+T4 (recv):                      1760483342048.862549
+T4 - T1 (client recv - client send):    162.506 ms
+T2 - T1 (server recv - client send):    44.788 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    117.715 ms
+System time before NTP req:     1760483341654 ms since epoch
+System time after NTP req:      1760483342080 ms since epoch
+Duration NTP lookup:            426 ms
+NTP Time:                       1760483341931 ms since epoch
+RTT:                            162.503 ms
+Offset:                         -36.463 ms
+SS_CR:                          117.715 ms
+From T4 to sys time:            31.137 ms
+Expected NTP time:              1760483342043 ms since epoch
+Diff (Sys-NTP):                 149 ms
+Diff (Sys-Expected):            37 ms
+Diff (Expected-NTP):            112 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:10:16
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.176.149.124
+T1 (send):                      1760483423719.760986
+T2 (recv server):               1760483423772.965820
+T3 (send server):               1760483423772.968750
+T4 (recv):                      1760483423930.027100
+T4 - T1 (client recv - client send):    210.266 ms
+T2 - T1 (server recv - client send):    53.205 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    157.058 ms
+rtt_ms 210.263 too large, redo NTP lookup
+Before: 1760483423569 ms, After: 1760483423961 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:11:34
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760483500881.626221
+T2 (recv server):               1760483500922.427246
+T3 (send server):               1760483500922.429688
+T4 (recv):                      1760483501062.046143
+T4 - T1 (client recv - client send):    180.420 ms
+T2 - T1 (server recv - client send):    40.801 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    139.616 ms
+System time before NTP req:     1760483500660 ms since epoch
+System time after NTP req:      1760483501093 ms since epoch
+Duration NTP lookup:            433 ms
+NTP Time:                       1760483500922 ms since epoch
+RTT:                            180.417 ms
+Offset:                         -49.408 ms
+SS_CR:                          139.616 ms
+From T4 to sys time:            30.954 ms
+Expected NTP time:              1760483501042 ms since epoch
+Diff (Sys-NTP):                 171 ms
+Diff (Sys-Expected):            51 ms
+Diff (Expected-NTP):            120 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:12:51
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760483577778.690430
+T2 (recv server):               1760483577812.708740
+T3 (send server):               1760483577812.717285
+T4 (recv):                      1760483577959.049316
+T4 - T1 (client recv - client send):    180.359 ms
+T2 - T1 (server recv - client send):    34.019 ms
+T3 - T2 (server send - server recv):    0.008 ms
+T4 - T3 (client recv - server send):    146.332 ms
+System time before NTP req:     1760483577592 ms since epoch
+System time after NTP req:      1760483577990 ms since epoch
+Duration NTP lookup:            398 ms
+NTP Time:                       1760483577812 ms since epoch
+RTT:                            180.351 ms
+Offset:                         -56.157 ms
+SS_CR:                          146.332 ms
+From T4 to sys time:            30.951 ms
+Expected NTP time:              1760483577932 ms since epoch
+Diff (Sys-NTP):                 178 ms
+Diff (Sys-Expected):            58 ms
+Diff (Expected-NTP):            120 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:14:08
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760483653940.769287
+T2 (recv server):               1760483653987.651123
+T3 (send server):               1760483653987.653564
+T4 (recv):                      1760483654106.052490
+T4 - T1 (client recv - client send):    165.283 ms
+T2 - T1 (server recv - client send):    46.882 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    118.399 ms
+System time before NTP req:     1760483653784 ms since epoch
+System time after NTP req:      1760483654137 ms since epoch
+Duration NTP lookup:            353 ms
+NTP Time:                       1760483653987 ms since epoch
+RTT:                            165.281 ms
+Offset:                         -35.758 ms
+SS_CR:                          118.399 ms
+From T4 to sys time:            30.948 ms
+Expected NTP time:              1760483654099 ms since epoch
+Diff (Sys-NTP):                 150 ms
+Diff (Sys-Expected):            38 ms
+Diff (Expected-NTP):            112 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:15:24
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760483731232.639404
+T2 (recv server):               1760483731267.724365
+T3 (send server):               1760483731267.727539
+T4 (recv):                      1760483731418.064209
+T4 - T1 (client recv - client send):    185.425 ms
+T2 - T1 (server recv - client send):    35.085 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    150.337 ms
+System time before NTP req:     1760483731049 ms since epoch
+System time after NTP req:      1760483731449 ms since epoch
+Duration NTP lookup:            400 ms
+NTP Time:                       1760483731267 ms since epoch
+RTT:                            185.421 ms
+Offset:                         -57.626 ms
+SS_CR:                          150.337 ms
+From T4 to sys time:            30.936 ms
+Expected NTP time:              1760483731389 ms since epoch
+Diff (Sys-NTP):                 182 ms
+Diff (Sys-Expected):            60 ms
+Diff (Expected-NTP):            122 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:16:42
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760483808089.756104
+T2 (recv server):               1760483808121.731689
+T3 (send server):               1760483808121.734863
+T4 (recv):                      1760483808285.099121
+T4 - T1 (client recv - client send):    195.343 ms
+T2 - T1 (server recv - client send):    31.976 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    163.364 ms
+System time before NTP req:     1760483807894 ms since epoch
+System time after NTP req:      1760483808316 ms since epoch
+Duration NTP lookup:            422 ms
+NTP Time:                       1760483808121 ms since epoch
+RTT:                            195.340 ms
+Offset:                         -65.694 ms
+SS_CR:                          163.364 ms
+From T4 to sys time:            30.901 ms
+Expected NTP time:              1760483808248 ms since epoch
+Diff (Sys-NTP):                 195 ms
+Diff (Sys-Expected):            68 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:17:59
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760483889830.906006
+T2 (recv server):               1760483889885.286865
+T3 (send server):               1760483889885.289551
+T4 (recv):                      1760483890024.204346
+T4 - T1 (client recv - client send):    193.298 ms
+T2 - T1 (server recv - client send):    54.381 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    138.915 ms
+System time before NTP req:     1760483889599 ms since epoch
+System time after NTP req:      1760483890056 ms since epoch
+Duration NTP lookup:            457 ms
+NTP Time:                       1760483889885 ms since epoch
+RTT:                            193.295 ms
+Offset:                         -42.267 ms
+SS_CR:                          138.915 ms
+From T4 to sys time:            31.796 ms
+Expected NTP time:              1760483890012 ms since epoch
+Diff (Sys-NTP):                 171 ms
+Diff (Sys-Expected):            44 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:19:26
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760483976723.178955
+T2 (recv server):               1760483976766.199219
+T3 (send server):               1760483976766.202148
+T4 (recv):                      1760483976986.484619
+T4 - T1 (client recv - client send):    263.306 ms
+T2 - T1 (server recv - client send):    43.020 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    220.282 ms
+rtt_ms 263.303 too large, redo NTP lookup
+Before: 1760483976542 ms, After: 1760483977018 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:42:58
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760485383615.424072
+T2 (recv server):               1760485383643.939209
+T3 (send server):               1760485383643.942627
+T4 (recv):                      1760485383722.876465
+T4 - T1 (client recv - client send):    107.452 ms
+T2 - T1 (server recv - client send):    28.515 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    78.934 ms
+System time before NTP req:     1760485383508 ms since epoch
+System time after NTP req:      1760485383754 ms since epoch
+Duration NTP lookup:            246 ms
+NTP Time:                       1760485383643 ms since epoch
+RTT:                            107.449 ms
+Offset:                         -25.209 ms
+SS_CR:                          78.934 ms
+From T4 to sys time:            31.124 ms
+Expected NTP time:              1760485383727 ms since epoch
+Diff (Sys-NTP):                 111 ms
+Diff (Sys-Expected):            27 ms
+Diff (Expected-NTP):            84 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:44:16
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760485458816.351807
+T2 (recv server):               1760485458841.114746
+T3 (send server):               1760485458841.117920
+T4 (recv):                      1760485458903.784668
+T4 - T1 (client recv - client send):    87.433 ms
+T2 - T1 (server recv - client send):    24.763 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    62.667 ms
+System time before NTP req:     1760485458702 ms since epoch
+System time after NTP req:      1760485458935 ms since epoch
+Duration NTP lookup:            233 ms
+NTP Time:                       1760485458841 ms since epoch
+RTT:                            87.430 ms
+Offset:                         -18.952 ms
+SS_CR:                          62.667 ms
+From T4 to sys time:            31.215 ms
+Expected NTP time:              1760485458915 ms since epoch
+Diff (Sys-NTP):                 94 ms
+Diff (Sys-Expected):            20 ms
+Diff (Expected-NTP):            74 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:45:20
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760485523072.119629
+T2 (recv server):               1760485523165.876709
+T3 (send server):               1760485523165.880371
+T4 (recv):                      1760485523232.428467
+T4 - T1 (client recv - client send):    160.309 ms
+T2 - T1 (server recv - client send):    93.757 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    66.548 ms
+System time before NTP req:     1760485522947 ms since epoch
+System time after NTP req:      1760485523264 ms since epoch
+Duration NTP lookup:            317 ms
+NTP Time:                       1760485523165 ms since epoch
+RTT:                            160.305 ms
+Offset:                         13.604 ms
+SS_CR:                          66.548 ms
+From T4 to sys time:            31.572 ms
+Expected NTP time:              1760485523276 ms since epoch
+Diff (Sys-NTP):                 99 ms
+Diff (Sys-Expected):            -12 ms
+Diff (Expected-NTP):            111 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:46:24
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.10.212.175
+T1 (send):                      1760485588497.626221
+T2 (recv server):               1760485588521.846924
+T3 (send server):               1760485588521.849609
+T4 (recv):                      1760485588585.120117
+T4 - T1 (client recv - client send):    87.494 ms
+T2 - T1 (server recv - client send):    24.221 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    63.271 ms
+System time before NTP req:     1760485588389 ms since epoch
+System time after NTP req:      1760485588616 ms since epoch
+Duration NTP lookup:            227 ms
+NTP Time:                       1760485588521 ms since epoch
+RTT:                            87.491 ms
+Offset:                         -19.525 ms
+SS_CR:                          63.271 ms
+From T4 to sys time:            30.880 ms
+Expected NTP time:              1760485588594 ms since epoch
+Diff (Sys-NTP):                 95 ms
+Diff (Sys-Expected):            22 ms
+Diff (Expected-NTP):            73 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:47:40
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760485667058.569824
+T2 (recv server):               1760485667082.441650
+T3 (send server):               1760485667082.443848
+T4 (recv):                      1760485667147.162354
+T4 - T1 (client recv - client send):    88.593 ms
+T2 - T1 (server recv - client send):    23.872 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    64.718 ms
+System time before NTP req:     1760485666957 ms since epoch
+System time after NTP req:      1760485667178 ms since epoch
+Duration NTP lookup:            221 ms
+NTP Time:                       1760485667082 ms since epoch
+RTT:                            88.590 ms
+Offset:                         -20.423 ms
+SS_CR:                          64.718 ms
+From T4 to sys time:            30.838 ms
+Expected NTP time:              1760485667156 ms since epoch
+Diff (Sys-NTP):                 96 ms
+Diff (Sys-Expected):            22 ms
+Diff (Expected-NTP):            74 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:48:58
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760485743865.881836
+T2 (recv server):               1760485743877.708740
+T3 (send server):               1760485743877.712158
+T4 (recv):                      1760485743945.197021
+T4 - T1 (client recv - client send):    79.315 ms
+T2 - T1 (server recv - client send):    11.827 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    67.485 ms
+System time before NTP req:     1760485743749 ms since epoch
+System time after NTP req:      1760485743976 ms since epoch
+Duration NTP lookup:            227 ms
+NTP Time:                       1760485743877 ms since epoch
+RTT:                            79.312 ms
+Offset:                         -27.829 ms
+SS_CR:                          67.485 ms
+From T4 to sys time:            30.803 ms
+Expected NTP time:              1760485743946 ms since epoch
+Diff (Sys-NTP):                 99 ms
+Diff (Sys-Expected):            30 ms
+Diff (Expected-NTP):            69 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:50:15
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760485843560.400879
+T2 (recv server):               1760485843642.611816
+T3 (send server):               1760485843642.615479
+T4 (recv):                      1760485843732.764160
+T4 - T1 (client recv - client send):    172.363 ms
+T2 - T1 (server recv - client send):    82.211 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    90.149 ms
+System time before NTP req:     1760485843433 ms since epoch
+System time after NTP req:      1760485843764 ms since epoch
+Duration NTP lookup:            331 ms
+NTP Time:                       1760485843642 ms since epoch
+RTT:                            172.359 ms
+Offset:                         -3.969 ms
+SS_CR:                          90.149 ms
+From T4 to sys time:            31.236 ms
+Expected NTP time:              1760485843759 ms since epoch
+Diff (Sys-NTP):                 122 ms
+Diff (Sys-Expected):            5 ms
+Diff (Expected-NTP):            117 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:51:45
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760485909149.115479
+T2 (recv server):               1760485909161.193848
+T3 (send server):               1760485909161.196289
+T4 (recv):                      1760485909236.426270
+T4 - T1 (client recv - client send):    87.311 ms
+T2 - T1 (server recv - client send):    12.078 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    75.230 ms
+System time before NTP req:     1760485909033 ms since epoch
+System time after NTP req:      1760485909267 ms since epoch
+Duration NTP lookup:            234 ms
+NTP Time:                       1760485909161 ms since epoch
+RTT:                            87.308 ms
+Offset:                         -31.576 ms
+SS_CR:                          75.230 ms
+From T4 to sys time:            30.574 ms
+Expected NTP time:              1760485909234 ms since epoch
+Diff (Sys-NTP):                 106 ms
+Diff (Sys-Expected):            33 ms
+Diff (Expected-NTP):            73 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:53:00
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+T1 (send):                      1760486068359.015381
+T2 (recv server):               1760486068387.265869
+T3 (send server):               1760486068387.269287
+T4 (recv):                      1760486068563.544189
+T4 - T1 (client recv - client send):    204.529 ms
+T2 - T1 (server recv - client send):    28.250 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    176.275 ms
+rtt_ms 204.525 too large, redo NTP lookup
+Before: 1760486064364 ms, After: 1760486068595 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:55:40
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760486142431.952393
+T2 (recv server):               1760486142441.653320
+T3 (send server):               1760486142441.655762
+T4 (recv):                      1760486142519.385254
+T4 - T1 (client recv - client send):    87.433 ms
+T2 - T1 (server recv - client send):    9.701 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    77.729 ms
+System time before NTP req:     1760486142340 ms since epoch
+System time after NTP req:      1760486142550 ms since epoch
+Duration NTP lookup:            210 ms
+NTP Time:                       1760486142441 ms since epoch
+RTT:                            87.430 ms
+Offset:                         -34.014 ms
+SS_CR:                          77.729 ms
+From T4 to sys time:            30.615 ms
+Expected NTP time:              1760486142514 ms since epoch
+Diff (Sys-NTP):                 109 ms
+Diff (Sys-Expected):            36 ms
+Diff (Expected-NTP):            73 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:56:55
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+T1 (send):                      1760486217642.828857
+T2 (recv server):               1760486217640.857178
+T3 (send server):               1760486217640.860840
+T4 (recv):                      1760486217720.343506
+T4 - T1 (client recv - client send):    77.515 ms
+T2 - T1 (server recv - client send):    -1.972 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    79.483 ms
+System time before NTP req:     1760486217524 ms since epoch
+System time after NTP req:      1760486217751 ms since epoch
+Duration NTP lookup:            227 ms
+NTP Time:                       1760486217640 ms since epoch
+RTT:                            77.511 ms
+Offset:                         -40.727 ms
+SS_CR:                          79.483 ms
+From T4 to sys time:            30.656 ms
+Expected NTP time:              1760486217708 ms since epoch
+Diff (Sys-NTP):                 111 ms
+Diff (Sys-Expected):            43 ms
+Diff (Expected-NTP):            68 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:58:10
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760486292278.754150
+T2 (recv server):               1760486292283.133545
+T3 (send server):               1760486292283.136719
+T4 (recv):                      1760486292368.262207
+T4 - T1 (client recv - client send):    89.508 ms
+T2 - T1 (server recv - client send):    4.379 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    85.126 ms
+System time before NTP req:     1760486292164 ms since epoch
+System time after NTP req:      1760486292399 ms since epoch
+Duration NTP lookup:            235 ms
+NTP Time:                       1760486292283 ms since epoch
+RTT:                            89.505 ms
+Offset:                         -40.373 ms
+SS_CR:                          85.126 ms
+From T4 to sys time:            30.738 ms
+Expected NTP time:              1760486292357 ms since epoch
+Diff (Sys-NTP):                 116 ms
+Diff (Sys-Expected):            42 ms
+Diff (Expected-NTP):            74 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 21:59:24
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760486366283.850586
+T2 (recv server):               1760486366278.437256
+T3 (send server):               1760486366278.440430
+T4 (recv):                      1760486366364.172852
+T4 - T1 (client recv - client send):    80.322 ms
+T2 - T1 (server recv - client send):    -5.413 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    85.732 ms
+System time before NTP req:     1760486366174 ms since epoch
+System time after NTP req:      1760486366395 ms since epoch
+Duration NTP lookup:            221 ms
+NTP Time:                       1760486366278 ms since epoch
+RTT:                            80.319 ms
+Offset:                         -45.573 ms
+SS_CR:                          85.732 ms
+From T4 to sys time:            30.827 ms
+Expected NTP time:              1760486366348 ms since epoch
+Diff (Sys-NTP):                 117 ms
+Diff (Sys-Expected):            47 ms
+Diff (Expected-NTP):            70 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:00:38
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760486440282.599365
+T2 (recv server):               1760486440282.539795
+T3 (send server):               1760486440282.543457
+T4 (recv):                      1760486440374.091064
+T4 - T1 (client recv - client send):    91.492 ms
+T2 - T1 (server recv - client send):    -0.060 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    91.548 ms
+System time before NTP req:     1760486440168 ms since epoch
+System time after NTP req:      1760486440405 ms since epoch
+Duration NTP lookup:            237 ms
+NTP Time:                       1760486440282 ms since epoch
+RTT:                            91.488 ms
+Offset:                         -45.804 ms
+SS_CR:                          91.548 ms
+From T4 to sys time:            30.909 ms
+Expected NTP time:              1760486440357 ms since epoch
+Diff (Sys-NTP):                 123 ms
+Diff (Sys-Expected):            48 ms
+Diff (Expected-NTP):            75 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:01:52
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760486514567.541992
+T2 (recv server):               1760486514620.273682
+T3 (send server):               1760486514620.277344
+T4 (recv):                      1760486514979.864990
+T4 - T1 (client recv - client send):    412.323 ms
+T2 - T1 (server recv - client send):    52.732 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    359.588 ms
+rtt_ms 412.319 too large, redo NTP lookup
+Before: 1760486514438 ms, After: 1760486515011 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:03:07
+Switching modem ON and reconnecting...
+Failed to reconnect to LTE network, error: -116 (attempt 1/3)
+Waiting 10 seconds before retry...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.182.125
+T1 (send):                      1760487930787.054932
+T2 (recv server):               1760487930799.505371
+T3 (send server):               1760487930799.508057
+T4 (recv):                      1760487930967.413818
+T4 - T1 (client recv - client send):    180.359 ms
+T2 - T1 (server recv - client send):    12.450 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    167.906 ms
+!!!Set system clock to EXPECTED time!!! And set to 1760487930920 ms since epoch
+System time before NTP req:     1760487930558 ms since epoch
+System time after NTP req:      1760487930999 ms since epoch
+Duration NTP lookup:            441 ms
+NTP Time:                       1760487930799 ms since epoch
+RTT:                            180.356 ms
+Offset:                         -77.728 ms
+SS_CR:                          167.906 ms
+From T4 to sys time:            31.586 ms
+Expected NTP time:              1760487930920 ms since epoch
+Diff (Sys-NTP):                 200 ms
+Diff (Sys-Expected):            79 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:26:42
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760488005971.177979
+T2 (recv server):               1760488006050.646729
+T3 (send server):               1760488006050.649902
+T4 (recv):                      1760488006141.679688
+T4 - T1 (client recv - client send):    170.502 ms
+T2 - T1 (server recv - client send):    79.469 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    91.030 ms
+System time before NTP req:     1760488005773 ms since epoch
+System time after NTP req:      1760488006173 ms since epoch
+Duration NTP lookup:            400 ms
+NTP Time:                       1760488006050 ms since epoch
+RTT:                            170.499 ms
+Offset:                         -5.781 ms
+SS_CR:                          91.030 ms
+From T4 to sys time:            31.320 ms
+Expected NTP time:              1760488006166 ms since epoch
+Diff (Sys-NTP):                 123 ms
+Diff (Sys-Expected):            7 ms
+Diff (Expected-NTP):            116 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:27:46
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.178.178.65
+T1 (send):                      1760488073053.087158
+T2 (recv server):               1760488073127.614502
+T3 (send server):               1760488073127.618164
+T4 (recv):                      1760488073233.446045
+T4 - T1 (client recv - client send):    180.359 ms
+T2 - T1 (server recv - client send):    74.527 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    105.828 ms
+System time before NTP req:     1760488072846 ms since epoch
+System time after NTP req:      1760488073265 ms since epoch
+Duration NTP lookup:            419 ms
+NTP Time:                       1760488073127 ms since epoch
+RTT:                            180.355 ms
+Offset:                         -15.650 ms
+SS_CR:                          105.828 ms
+From T4 to sys time:            31.554 ms
+Expected NTP time:              1760488073248 ms since epoch
+Diff (Sys-NTP):                 138 ms
+Diff (Sys-Expected):            17 ms
+Diff (Expected-NTP):            121 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:28:54
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760488139534.654541
+T2 (recv server):               1760488139601.998291
+T3 (send server):               1760488139602.001221
+T4 (recv):                      1760488139715.166016
+T4 - T1 (client recv - client send):    180.511 ms
+T2 - T1 (server recv - client send):    67.344 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    113.165 ms
+System time before NTP req:     1760488139353 ms since epoch
+System time after NTP req:      1760488139746 ms since epoch
+Duration NTP lookup:            393 ms
+NTP Time:                       1760488139602 ms since epoch
+RTT:                            180.509 ms
+Offset:                         -22.911 ms
+SS_CR:                          113.165 ms
+From T4 to sys time:            30.834 ms
+Expected NTP time:              1760488139722 ms since epoch
+Diff (Sys-NTP):                 144 ms
+Diff (Sys-Expected):            24 ms
+Diff (Expected-NTP):            120 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:30:11
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760488216056.657715
+T2 (recv server):               1760488216131.701172
+T3 (send server):               1760488216131.703857
+T4 (recv):                      1760488216252.153320
+T4 - T1 (client recv - client send):    195.496 ms
+T2 - T1 (server recv - client send):    75.043 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    120.450 ms
+System time before NTP req:     1760488215850 ms since epoch
+System time after NTP req:      1760488216283 ms since epoch
+Duration NTP lookup:            433 ms
+NTP Time:                       1760488216131 ms since epoch
+RTT:                            195.493 ms
+Offset:                         -22.703 ms
+SS_CR:                          120.450 ms
+From T4 to sys time:            30.847 ms
+Expected NTP time:              1760488216258 ms since epoch
+Diff (Sys-NTP):                 152 ms
+Diff (Sys-Expected):            25 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:31:31
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760488298283.800049
+T2 (recv server):               1760488298340.744141
+T3 (send server):               1760488298340.746826
+T4 (recv):                      1760488298445.299072
+T4 - T1 (client recv - client send):    161.499 ms
+T2 - T1 (server recv - client send):    56.944 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    104.552 ms
+System time before NTP req:     1760488298077 ms since epoch
+System time after NTP req:      1760488298477 ms since epoch
+Duration NTP lookup:            400 ms
+NTP Time:                       1760488298340 ms since epoch
+RTT:                            161.496 ms
+Offset:                         -23.804 ms
+SS_CR:                          104.552 ms
+From T4 to sys time:            31.701 ms
+Expected NTP time:              1760488298451 ms since epoch
+Diff (Sys-NTP):                 137 ms
+Diff (Sys-Expected):            26 ms
+Diff (Expected-NTP):            111 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:32:49
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760488375045.793457
+T2 (recv server):               1760488375113.401855
+T3 (send server):               1760488375113.404541
+T4 (recv):                      1760488375207.322998
+T4 - T1 (client recv - client send):    161.530 ms
+T2 - T1 (server recv - client send):    67.608 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    93.919 ms
+System time before NTP req:     1760488374889 ms since epoch
+System time after NTP req:      1760488375239 ms since epoch
+Duration NTP lookup:            350 ms
+NTP Time:                       1760488375113 ms since epoch
+RTT:                            161.527 ms
+Offset:                         -13.155 ms
+SS_CR:                          93.919 ms
+From T4 to sys time:            31.677 ms
+Expected NTP time:              1760488375224 ms since epoch
+Diff (Sys-NTP):                 126 ms
+Diff (Sys-Expected):            15 ms
+Diff (Expected-NTP):            111 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:33:55
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.94.30
+T1 (send):                      1760488441557.512207
+T2 (recv server):               1760488441611.253418
+T3 (send server):               1760488441611.256592
+T4 (recv):                      1760488441723.039551
+T4 - T1 (client recv - client send):    165.527 ms
+T2 - T1 (server recv - client send):    53.741 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    111.783 ms
+System time before NTP req:     1760488441401 ms since epoch
+System time after NTP req:      1760488441754 ms since epoch
+Duration NTP lookup:            353 ms
+NTP Time:                       1760488441611 ms since epoch
+RTT:                            165.524 ms
+Offset:                         -29.021 ms
+SS_CR:                          111.783 ms
+From T4 to sys time:            30.960 ms
+Expected NTP time:              1760488441723 ms since epoch
+Diff (Sys-NTP):                 143 ms
+Diff (Sys-Expected):            31 ms
+Diff (Expected-NTP):            112 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:35:12
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760488518439.775391
+T2 (recv server):               1760488518495.666260
+T3 (send server):               1760488518495.668945
+T4 (recv):                      1760488518635.057373
+T4 - T1 (client recv - client send):    195.282 ms
+T2 - T1 (server recv - client send):    55.891 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    139.389 ms
+System time before NTP req:     1760488518243 ms since epoch
+System time after NTP req:      1760488518666 ms since epoch
+Duration NTP lookup:            423 ms
+NTP Time:                       1760488518495 ms since epoch
+RTT:                            195.279 ms
+Offset:                         -41.749 ms
+SS_CR:                          139.389 ms
+From T4 to sys time:            30.943 ms
+Expected NTP time:              1760488518622 ms since epoch
+Diff (Sys-NTP):                 171 ms
+Diff (Sys-Expected):            44 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:36:29
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760488594706.621094
+T2 (recv server):               1760488594756.594971
+T3 (send server):               1760488594756.599609
+T4 (recv):                      1760488594862.047119
+T4 - T1 (client recv - client send):    155.426 ms
+T2 - T1 (server recv - client send):    49.974 ms
+T3 - T2 (server send - server recv):    0.005 ms
+T4 - T3 (client recv - server send):    105.448 ms
+System time before NTP req:     1760488594575 ms since epoch
+System time after NTP req:      1760488594893 ms since epoch
+Duration NTP lookup:            318 ms
+NTP Time:                       1760488594756 ms since epoch
+RTT:                            155.421 ms
+Offset:                         -27.737 ms
+SS_CR:                          105.448 ms
+From T4 to sys time:            30.953 ms
+Expected NTP time:              1760488594863 ms since epoch
+Diff (Sys-NTP):                 137 ms
+Diff (Sys-Expected):            30 ms
+Diff (Expected-NTP):            107 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:37:45
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.176.149.124
+T1 (send):                      1760488672028.825684
+T2 (recv server):               1760488672084.085693
+T3 (send server):               1760488672084.088867
+T4 (recv):                      1760488672184.068604
+T4 - T1 (client recv - client send):    155.243 ms
+T2 - T1 (server recv - client send):    55.260 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    99.980 ms
+System time before NTP req:     1760488671830 ms since epoch
+System time after NTP req:      1760488672215 ms since epoch
+Duration NTP lookup:            385 ms
+NTP Time:                       1760488672084 ms since epoch
+RTT:                            155.240 ms
+Offset:                         -22.360 ms
+SS_CR:                          99.980 ms
+From T4 to sys time:            30.931 ms
+Expected NTP time:              1760488672191 ms since epoch
+Diff (Sys-NTP):                 131 ms
+Diff (Sys-Expected):            24 ms
+Diff (Expected-NTP):            107 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:39:02
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.40.171.61
+T1 (send):                      1760488748535.631104
+T2 (recv server):               1760488748598.144531
+T3 (send server):               1760488748598.147217
+T4 (recv):                      1760488748731.065674
+T4 - T1 (client recv - client send):    195.435 ms
+T2 - T1 (server recv - client send):    62.513 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    132.919 ms
+System time before NTP req:     1760488748320 ms since epoch
+System time after NTP req:      1760488748762 ms since epoch
+Duration NTP lookup:            442 ms
+NTP Time:                       1760488748598 ms since epoch
+RTT:                            195.432 ms
+Offset:                         -35.203 ms
+SS_CR:                          132.919 ms
+From T4 to sys time:            30.934 ms
+Expected NTP time:              1760488748725 ms since epoch
+Diff (Sys-NTP):                 164 ms
+Diff (Sys-Expected):            37 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:40:19
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760488825632.554932
+T2 (recv server):               1760488825684.267822
+T3 (send server):               1760488825684.271729
+T4 (recv):                      1760488825813.096924
+T4 - T1 (client recv - client send):    180.542 ms
+T2 - T1 (server recv - client send):    51.713 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    128.825 ms
+System time before NTP req:     1760488825437 ms since epoch
+System time after NTP req:      1760488825844 ms since epoch
+Duration NTP lookup:            407 ms
+NTP Time:                       1760488825684 ms since epoch
+RTT:                            180.538 ms
+Offset:                         -38.556 ms
+SS_CR:                          128.825 ms
+From T4 to sys time:            30.903 ms
+Expected NTP time:              1760488825804 ms since epoch
+Diff (Sys-NTP):                 160 ms
+Diff (Sys-Expected):            40 ms
+Diff (Expected-NTP):            120 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:41:38
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760488902394.853516
+T2 (recv server):               1760488902435.312744
+T3 (send server):               1760488902435.315918
+T4 (recv):                      1760488902550.096436
+T4 - T1 (client recv - client send):    155.243 ms
+T2 - T1 (server recv - client send):    40.459 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    114.781 ms
+System time before NTP req:     1760488902223 ms since epoch
+System time after NTP req:      1760488902581 ms since epoch
+Duration NTP lookup:            358 ms
+NTP Time:                       1760488902435 ms since epoch
+RTT:                            155.240 ms
+Offset:                         -37.161 ms
+SS_CR:                          114.781 ms
+From T4 to sys time:            30.904 ms
+Expected NTP time:              1760488902542 ms since epoch
+Diff (Sys-NTP):                 146 ms
+Diff (Sys-Expected):            39 ms
+Diff (Expected-NTP):            107 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:42:53
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760488979251.573486
+T2 (recv server):               1760488979303.013672
+T3 (send server):               1760488979303.019043
+T4 (recv):                      1760488979447.099609
+T4 - T1 (client recv - client send):    195.526 ms
+T2 - T1 (server recv - client send):    51.440 ms
+T3 - T2 (server send - server recv):    0.005 ms
+T4 - T3 (client recv - server send):    144.081 ms
+System time before NTP req:     1760488979041 ms since epoch
+System time after NTP req:      1760488979478 ms since epoch
+Duration NTP lookup:            437 ms
+NTP Time:                       1760488979303 ms since epoch
+RTT:                            195.521 ms
+Offset:                         -46.320 ms
+SS_CR:                          144.081 ms
+From T4 to sys time:            30.900 ms
+Expected NTP time:              1760488979430 ms since epoch
+Diff (Sys-NTP):                 175 ms
+Diff (Sys-Expected):            48 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:44:09
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 35.176.149.124
+T1 (send):                      1760489056038.865967
+T2 (recv server):               1760489056084.614014
+T3 (send server):               1760489056084.619385
+T4 (recv):                      1760489056219.102783
+T4 - T1 (client recv - client send):    180.237 ms
+T2 - T1 (server recv - client send):    45.748 ms
+T3 - T2 (server send - server recv):    0.005 ms
+T4 - T3 (client recv - server send):    134.484 ms
+System time before NTP req:     1760489055857 ms since epoch
+System time after NTP req:      1760489056250 ms since epoch
+Duration NTP lookup:            393 ms
+NTP Time:                       1760489056084 ms since epoch
+RTT:                            180.232 ms
+Offset:                         -44.368 ms
+SS_CR:                          134.484 ms
+From T4 to sys time:            30.897 ms
+Expected NTP time:              1760489056204 ms since epoch
+Diff (Sys-NTP):                 166 ms
+Diff (Sys-Expected):            46 ms
+Diff (Expected-NTP):            120 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:45:27
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.133.139.197
+T1 (send):                      1760489132625.871582
+T2 (recv server):               1760489132674.370361
+T3 (send server):               1760489132674.374023
+T4 (recv):                      1760489132851.121826
+T4 - T1 (client recv - client send):    225.250 ms
+T2 - T1 (server recv - client send):    48.499 ms
+T3 - T2 (server send - server recv):    0.004 ms
+T4 - T3 (client recv - server send):    176.748 ms
+rtt_ms 225.246 too large, redo NTP lookup
+Before: 1760489132377 ms, After: 1760489132882 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:46:43
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 3.8.121.220
+T1 (send):                      1760489209387.620850
+T2 (recv server):               1760489209438.635986
+T3 (send server):               1760489209438.638428
+T4 (recv):                      1760489209583.146973
+T4 - T1 (client recv - client send):    195.526 ms
+T2 - T1 (server recv - client send):    51.015 ms
+T3 - T2 (server send - server recv):    0.002 ms
+T4 - T3 (client recv - server send):    144.509 ms
+System time before NTP req:     1760489209145 ms since epoch
+System time after NTP req:      1760489209614 ms since epoch
+Duration NTP lookup:            469 ms
+NTP Time:                       1760489209438 ms since epoch
+RTT:                            195.524 ms
+Offset:                         -46.747 ms
+SS_CR:                          144.509 ms
+From T4 to sys time:            30.853 ms
+Expected NTP time:              1760489209565 ms since epoch
+Diff (Sys-NTP):                 176 ms
+Diff (Sys-Expected):            49 ms
+Diff (Expected-NTP):            127 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:48:04
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760489291549.943848
+T2 (recv server):               1760489291590.555176
+T3 (send server):               1760489291590.557861
+T4 (recv):                      1760489291735.277100
+T4 - T1 (client recv - client send):    185.333 ms
+T2 - T1 (server recv - client send):    40.611 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    144.719 ms
+System time before NTP req:     1760489291393 ms since epoch
+System time after NTP req:      1760489291767 ms since epoch
+Duration NTP lookup:            374 ms
+NTP Time:                       1760489291590 ms since epoch
+RTT:                            185.331 ms
+Offset:                         -52.054 ms
+SS_CR:                          144.719 ms
+From T4 to sys time:            31.723 ms
+Expected NTP time:              1760489291713 ms since epoch
+Diff (Sys-NTP):                 177 ms
+Diff (Sys-Expected):            54 ms
+Diff (Expected-NTP):            123 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:49:22
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 13.42.41.32
+T1 (send):                      1760489368046.770020
+T2 (recv server):               1760489368093.338379
+T3 (send server):               1760489368093.341797
+T4 (recv):                      1760489368217.302246
+T4 - T1 (client recv - client send):    170.532 ms
+T2 - T1 (server recv - client send):    46.568 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    123.960 ms
+System time before NTP req:     1760489367825 ms since epoch
+System time after NTP req:      1760489368249 ms since epoch
+Duration NTP lookup:            424 ms
+NTP Time:                       1760489368093 ms since epoch
+RTT:                            170.529 ms
+Offset:                         -38.696 ms
+SS_CR:                          123.960 ms
+From T4 to sys time:            31.698 ms
+Expected NTP time:              1760489368209 ms since epoch
+Diff (Sys-NTP):                 156 ms
+Diff (Sys-Expected):            40 ms
+Diff (Expected-NTP):            116 ms
+redos:                          1
+
+Switching modem OFF for power saving...
+Update Trigger: 2025-10-14 22:50:39
+Switching modem ON and reconnecting...
+Network reconnected successfully
+
+Getting NTP time...
+NTP Server IP: 18.134.134.61
+T1 (send):                      1760489445193.986816
+T2 (recv server):               1760489445231.705078
+T3 (send server):               1760489445231.708008
+T4 (recv):                      1760489445364.305420
+T4 - T1 (client recv - client send):    170.319 ms
+T2 - T1 (server recv - client send):    37.718 ms
+T3 - T2 (server send - server recv):    0.003 ms
+T4 - T3 (client recv - server send):    132.597 ms
+System time before NTP req:     1760489444987 ms since epoch
+System time after NTP req:      1760489445396 ms since epoch
+Duration NTP lookup:            409 ms
+NTP Time:                       1760489445231 ms since epoch
+RTT:                            170.316 ms
+Offset:                         -47.440 ms
+SS_CR:                          132.597 ms
+From T4 to sys time:            31.695 ms
+Expected NTP time:              1760489445347 ms since epoch
+Diff (Sys-NTP):                 165 ms
+Diff (Sys-Expected):            49 ms
+Diff (Expected-NTP):            116 ms
+redos:                          1
+
+Switching modem OFF for power saving...
