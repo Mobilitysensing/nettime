@@ -1,8 +1,11 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
-#include <modem/nrf_modem_lib.h>
+#include <stdio.h>
+#include <stdlib.h>
+
 #include <modem/lte_lc.h>
 #include <modem/modem_info.h>
+#include <nrf_modem_at.h>
 #include "ntp_sync.h"
 
 // Global variables used by the Newlib C Library Time Functions
@@ -54,18 +57,14 @@ void print_modem_info(enum modem_info info)
 	}
 }
 
-void main(void)
+int main(void)
 {
-    printk("\nnRF9160 Basic Networking Example (%s)\n", CONFIG_BOARD);
+    printk("\nnRF9160 NTP sync test (%s)\n", CONFIG_BOARD);
 
 	int err;
 	char buf[50];
 
-	err = nrf_modem_lib_init();
-	if (err) {
-		printk("Modem initialization failed, err %d\n", err);
-		return -1;
-	}
+	// Modem library is initialized automatically by Zephyr in NCS v2.2.0
 
 	err = lte_lc_init();
 	if (err) printk("MODEM: Failed initializing LTE Link controller, error: %d\n", err);
@@ -105,14 +104,14 @@ void main(void)
 	int cclk_tz = atoi(&buf[25]);
 	printf("AT+CCLK? Timezone Offset %d\n", cclk_tz);
 	
-	putenv("TZ=GMT+2:00");
-	tzset();
+	//putenv("TZ=GMT+2:00");
+	//tzset();
 	
 	printf("timezone = %ld\n",_timezone);
 	printf("daylight %d\n",_daylight);
 	printf("tz %s\n",*_tzname);
 
-	// First set the clock based on modem network time
+	// First set the clock 
 	err = set_clock_from_ntp();
 	if (err) {
 		printk("Initial clock set from NTP failed, err %d\n", err);
